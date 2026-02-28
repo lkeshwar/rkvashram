@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    fs: {
+      // Allow serving files from one level up (the project root) 
+      // This is helpful for your professional assets folder
+      allow: ['..']
+    }
+  }
+})
