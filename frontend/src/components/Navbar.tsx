@@ -26,10 +26,7 @@ const Navbar = () => {
           <li className="nav-item">Join Us</li>
           <li className="nav-item">Downloads</li>
           <li className="nav-item">Contact Us</li>
-          <li className="nav-item" style={{ backgroundColor: '#b33939', padding: '5px 10px', borderRadius: '4px' }}>
-            Donate Now
-          </li>
-          <li className="nav-item">🔍</li>
+          <li className="nav-item"> Donate</li>
         </ul>
       </div>
     </nav>

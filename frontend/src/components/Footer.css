@@ -1,0 +1,118 @@
+/* src/components/Footer.css */
+.main-footer {
+  background-color: #1a0f0a; /* Dark brown theme */
+  color: white;
+  padding: 80px 0; 
+  max-height: 400px; 
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1400px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-column {
+  padding: 0 20px;
+  flex: 1; /* Allows columns to share space equally if needed */
+}
+
+.column-left {
+  flex: 0 0 25%; /* Slightly wider for "Important Links" */
+  text-align: left;
+}
+
+.column-middle {
+  flex: 0 0 45%; /* Center area for Mission/Activities */
+  text-align: center;
+  border-left: 1px solid #444;
+  border-right: 1px solid #444;
+}
+
+.column-right {
+  flex: 0 0 30%; /* More room for the Hubballi address */
+  text-align: left; /* Changed to left for cleaner address reading */
+}
+
+.footer-column h3 {
+  color: #e67e22;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Address & Contact Row Styles */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+}
+
+.contact-row p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.org-name {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.contact-highlight {
+  color: #e67e22; 
+  font-weight: 600;
+}
+
+.social-trigger {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-icons-wrapper {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.social-icon {
+  font-size: 1.5rem; 
+  color: #ccc;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icon.wa:hover { color: #25D366; transform: translateY(-3px); }
+.social-icon.fb:hover { color: #1877F2; transform: translateY(-3px); }
+.social-icon.yt:hover { color: #FF0000; transform: translateY(-3px); }
+
+/* src/components/Footer.css */
+
+.map-wrapper {
+  width: 100%;
+  margin-top: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+}
+
+.map-wrapper iframe {
+  filter: grayscale(20%) contrast(1.1); 
+  transition: filter 0.3s ease;
+}
+
+.map-wrapper iframe:hover {
+  filter: grayscale(0%);
+}
