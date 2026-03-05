@@ -1,0 +1,41 @@
+.hero-slider {
+  width: 100%;
+  height: calc(100vh - 80px); 
+  position: relative;
+  overflow: hidden;
+  margin-top: 80px; 
+  z-index: 1;
+  background-color: #1a1a1a; 
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: contain; 
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide-bg-blur {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px) brightness(0.5);
+  transform: scale(1.1);
+}
+
+.slide-image-full {
+  position: absolute;
+  inset: 10;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 2;
+}
