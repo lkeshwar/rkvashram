@@ -25,19 +25,24 @@
 }
 
 .nav-logo-section {
-  display: flex;
-  flex-direction: column;
+  display: flex;         
+  align-items: center;   
+  gap: 12px;             
   cursor: pointer;
 }
 
-.nav-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.nav-logo-img {
+  height: 60px;          
+  width: auto;           
+  border-radius: 50%;    
+  object-fit: contain;
 }
 
+.nav-title {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
 .nav-title span {
   font-size: 0.85rem;
   font-weight: 400;
@@ -71,7 +76,6 @@
   text-decoration-thickness: 2px; 
 }
 
-/* 6. Dropdown Menu Styles */
 
 .dropdown-menu {
   position: absolute;
@@ -84,8 +88,6 @@
   list-style: none;
   padding: 10px 0;
   margin: 0;
-
-  /* Initial state: Hidden and slightly shifted down */
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
@@ -110,14 +112,11 @@
   color: white;
 }
 
-/* 7. Donate Button Styling */
 .donate-btn {
   background-color: white;
   color: #f26522 !important;
-  /* Ensure it stays orange */
   padding: 10px 24px;
   border-radius: 50px;
-  /* Modern capsule shape */
   font-weight: 700;
   border: none;
   cursor: pointer;
@@ -131,10 +130,8 @@
   background-color: #fffaf0;
 }
 
-/* 8. Responsive Design */
 @media (max-width: 1024px) {
   .nav-links {
     display: none;
-    /* Ready for mobile menu toggle */
   }
 }

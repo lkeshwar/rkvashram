@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Navbar.css';
+import logo from '../assets/logo.jpeg';
 
 const Navbar = () => {
   // Track which dropdown is currently active
@@ -15,6 +16,11 @@ const Navbar = () => {
 
         {/* Left Side: Branding */}
         <div className="nav-logo-section">
+          <img
+            src={logo} // Use the imported variable here
+            alt="Ramakrishna Mission Logo"
+            className="nav-logo-img"
+          />
           <div className="nav-title">
             Ramakrishna Math & <br />
             <span>Ramakrishna Mission, Hubballi</span>
@@ -33,10 +39,10 @@ const Navbar = () => {
           >
             About Us <span className="arrow">▾</span>
             <ul className={`dropdown-menu ${activeDropdown === 'about' ? 'show' : ''}`}>
-              <li>Our History</li>
-              <li>Universal Temple</li>
-              <li>President's Message</li>
-              <li>Monastic Lineage</li>
+              <li>Ramakrishna Order</li>
+              <li>Hubli Math</li>
+              <li>Our Inspiration</li>
+              <li>Visiting Hours</li>
             </ul>
           </li>
 
@@ -48,15 +54,17 @@ const Navbar = () => {
           >
             Activities <span className="arrow">▾</span>
             <ul className={`dropdown-menu ${activeDropdown === 'activities' ? 'show' : ''}`}>
-              <li>Medical Services</li>
-              <li>Educational & Youth</li>
-              <li>Spiritual Classes</li>
-              <li>Relief Work</li>
+              <li>Spiritual Discourse</li>
+              <li>Educational</li>
+              <li>Human excellence</li>
+              <li>Meditation and Chanting</li>
+              <li>Rural and agricultural development</li>
             </ul>
           </li>
 
+          <li className="nav-item">Vishwa Bhavaikya Bhavana</li>
           <li className="nav-item">Events</li>
-          <li className="nav-item">Join Us</li>
+          <li className="nav-item">Panchavati</li>
           <li className="nav-item">Contact Us</li>
 
           {/* Professional Donate Button */}
