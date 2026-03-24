@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const Navbar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [showDinachari, setShowDinachari] = useState(false);
 
@@ -43,7 +46,12 @@ const Navbar = () => {
           </div>
 
           <ul className="nav-links">
-            <li className="nav-item">Home</li>
+            <li 
+              className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}
+              onClick={() => navigate('/')}
+            >
+              Home
+            </li>
             <li className="nav-item dropdown-trigger" 
                 onMouseEnter={() => handleMouseEnter('about')} 
                 onMouseLeave={handleMouseLeave}>

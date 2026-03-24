@@ -101,7 +101,8 @@
   position: relative;
 }
 
-.nav-item:hover {
+.nav-item:hover,
+.nav-item.active {
   color: #f26522;
   text-decoration: underline;
   text-underline-offset: 10px;
