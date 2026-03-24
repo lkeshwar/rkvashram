@@ -1,11 +1,10 @@
 import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { heroData } from '../constants/Hero'; 
 import './BiographyDetail.css';
 
 const BiographyDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   
   const person = heroData.find((p) => p.id === id);
 
@@ -16,10 +15,6 @@ const BiographyDetail = () => {
   return (
     <div className="detail-container">
       <div className="detail-wrapper">
-        <button className="back-btn" onClick={() => navigate(-1)}>
-          ← Back to Home
-        </button>
-        
         <div className="detail-layout">
           <div className="detail-image-section">
             <img src={person.image} alt={person.title} className="main-bio-img" />

@@ -1,10 +1,9 @@
-/* Hero.css */
+/* Hero. */
 
 .hero-container {
   background: radial-gradient(circle at center, #2c1a05 0%, #050505 100%);
-  /* Slightly warmer dark background */
-  padding-top: 150px;
-  /* Space for your fixed Navbar */
+  padding-top: 150px !important;
+  padding-bottom: 150px !important;
 }
 
 /* Star Animation */
@@ -21,6 +20,8 @@
   background-size: 250px 250px;
   animation: starsTwinkle 4s infinite alternate;
   opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @keyframes starsTwinkle {
@@ -49,30 +50,34 @@
   background: #111111;
   border-radius: 15px;
   overflow: hidden;
-  /* This clips the image to the card's corners */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
   position: relative;
   border: 1px solid #333;
-  max-width: 280px;
+  max-width: 310px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
 }
 
+/* Background highlight animation on hover selection */
 .hero-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-12px) scale(1.02);
+  border-color: #f26522;
+  box-shadow: 0 20px 40px rgba(242, 101, 34, 0.15), 0 0 20px rgba(242, 101, 34, 0.3) inset;
 }
 
 /* THE FIX: Remove wrapper and set card-image to full width/height of its section */
 .card-image {
   width: 100%;
-  height: 380px; 
+  height: 280px;
+  margin: 0;
+  /* Fully fit to the box */
   background-size: cover;
   background-position: top center;
   background-repeat: no-repeat;
   transition: transform 0.5s ease;
-  background-color: #1a1a1a; /* Fallback color */
+  background-color: transparent;
 }
 
 .hero-card:hover .card-image {
@@ -174,11 +179,4 @@
 .learn-more-btn:hover {
   background-color: #d4541a;
   transform: scale(1.02);
-}
-
-.card-image {
-  background-size: cover;
-  /* Changed to cover for better portrait display */
-  background-position: top center;
-  height: 380px;
 }
