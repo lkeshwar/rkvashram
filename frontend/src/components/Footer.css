@@ -1,0 +1,150 @@
+.main-footer {
+  background-color: #1a0f0a;
+  color: white;
+  padding: 60px 0 20px 0;
+  /* Reduced padding for better balance */
+  display: flex;
+  flex-direction: column;
+  /* Stack container and copyright vertically */
+  align-items: center;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1400px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 40px;
+  /* Space between columns and copyright */
+}
+
+.footer-column {
+  flex: 1;
+}
+
+.column-left {
+  text-align: left;
+}
+
+.column-middle {
+  text-align: center;
+  /* Optional: borders to separate columns */
+  border-left: 1px solid #333;
+  border-right: 1px solid #333;
+  padding: 0 30px;
+}
+
+.column-right {
+  /* Empty column occupies space to maintain symmetry */
+}
+
+.footer-column h3 {
+  color: #e67e22;
+  margin-bottom: 25px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Contact Styling */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.org-name {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.icon-align {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-icon {
+  color: #e67e22;
+  font-size: 1.1rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* Social Icons */
+.social-trigger {
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+}
+
+.social-icons-wrapper {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-icon {
+  font-size: 1.5rem;
+  color: #ccc;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon.wa:hover {
+  color: #25D366;
+}
+
+.social-icon.fb:hover {
+  color: #1877F2;
+}
+
+.social-icon.yt:hover {
+  color: #FF0000;
+}
+
+/* Map */
+.map-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.footer-bottom {
+  width: 100%;
+  border-top: 1px solid #333;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.copyright-link {
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.copyright-link p {
+  font-size: 0.85rem;
+  color: #777;
+  margin: 0;
+}
+
+/* Hover effect to show it's interactive */
+.copyright-link:hover p {
+  color: #e67e22;
+  text-decoration: underline;
+}
