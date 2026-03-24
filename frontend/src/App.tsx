@@ -28,10 +28,6 @@ function App() {
                 </>
               }
             />
-          </Routes>
-
-          <Routes>
-            <Route path="/" element={<Hero />} />
             <Route path="/biography/:id" element={<BiographyDetail />} />
           </Routes>
         </main>
