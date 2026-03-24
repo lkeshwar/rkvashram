@@ -23,7 +23,7 @@ const ImpactReflections: React.FC = () => {
   return (
     <section className="impact-section">
       <div className="impact-header">
-        <h2 className="impact-title">Impact Reflections</h2>
+        <h2 className="impact-title">Testimonials</h2>
         <p className="impact-subtitle">What people say about us</p>
       </div>
 

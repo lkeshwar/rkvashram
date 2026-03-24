@@ -1,21 +1,73 @@
-.navbar {
+.header-wrapper {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 80px;
-  background-color: white;
   z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.top-bar {
+  background-color: #f26522;
+  color: white;
+  padding: 8px 0;
+  font-size: 0.75rem;
+}
+
+.top-bar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+.top-bar-item {
+  flex: 1;
+}
+
+.top-bar-item.center {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.top-bar-item.right {
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.top-link {
+  color: white;
+  text-decoration: none;
+}
+
+.contact-divider {
+  opacity: 0.5;
+}
+
+.dinachari-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 0.2s;
+}
+
+.dinachari-link:hover {
+  opacity: 0.8;
+}
+
+.navbar {
+  height: 65px;
+  background-color: white;
   display: flex;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: background 0.3s ease;
 }
 
 .nav-container {
   display: flex;
-    position: fixed;
-
   justify-content: space-between;
   align-items: center;
   width: 100%;
@@ -24,29 +76,15 @@
   padding: 0 30px;
 }
 
-.nav-logo-section {
-  display: flex;         
-  align-items: center;   
-  gap: 12px;             
-  cursor: pointer;
-}
-
-.nav-logo-img {
-  height: 60px;          
-  width: auto;           
-  border-radius: 50%;    
-  object-fit: contain;
-}
-
 .nav-title {
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.2;
 }
+
 .nav-title span {
   font-size: 0.85rem;
   font-weight: 400;
-  text-transform: none;
 }
 
 .nav-links {
@@ -54,29 +92,22 @@
   list-style: none;
   align-items: center;
   gap: 25px;
-  margin: 0;
-  padding: 0;
 }
 
 .nav-item {
-  position: relative;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
-  padding: 10px 0;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-  
+  position: relative;
 }
 
 .nav-item:hover {
-  color: #f26522 !important;
+  color: #f26522;
   text-decoration: underline;
-  text-underline-offset: 10px; 
-  text-decoration-thickness: 2px; 
+  text-underline-offset: 10px;
 }
 
-
+/* Dropdown Menu */
 .dropdown-menu {
   position: absolute;
   top: 100%;
@@ -87,11 +118,10 @@
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
   list-style: none;
   padding: 10px 0;
-  margin: 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
-  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.3s ease;
 }
 
 .dropdown-menu.show {
@@ -104,7 +134,6 @@
   padding: 12px 20px;
   color: #333;
   font-size: 0.9rem;
-  transition: background 0.2s, color 0.2s;
 }
 
 .dropdown-menu li:hover {
@@ -112,6 +141,7 @@
   color: white;
 }
 
+/* RE-APPLIED ORIGINAL DONATE BUTTON */
 .donate-btn {
   background-color: white;
   color: #f26522 !important;
@@ -130,8 +160,76 @@
   background-color: #fffaf0;
 }
 
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 450px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.modal-header {
+  background: #f26522;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.dinachari-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dinachari-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 1rem;
+}
+
+.dinachari-table td:first-child {
+  font-weight: 700;
+  color: #f26522;
+}
+
 @media (max-width: 1024px) {
-  .nav-links {
+
+  .nav-links,
+  .top-bar-item.left,
+  .top-bar-item.center {
     display: none;
+  }
+
+  .top-bar-item.right {
+    text-align: center;
+    justify-content: center;
+    width: 100%;
   }
 }
