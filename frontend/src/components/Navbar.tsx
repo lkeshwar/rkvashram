@@ -75,11 +75,16 @@ const Navbar = () => {
               </ul>
             </li>
 
-            <li className="nav-item">Vishwa Bhavaikya Bhavana</li>
+            <li 
+              className={`nav-item ${location.pathname === '/vishwa-bhavaikya-bhavana' ? 'active' : ''}`}
+              onClick={() => navigate('/vishwa-bhavaikya-bhavana')}
+            >
+              Vishwa Bhavaikya Bhavana
+            </li>
             <li className="nav-item">Goshala</li>
             <li className="nav-item">Contact Us</li>
             <li className="nav-item">
-              <button className="donate-btn">Donate</button>
+              <button className="donate-btn" onClick={() => navigate('/donate')}>Donate</button>
             </li>
           </ul>
         </div>

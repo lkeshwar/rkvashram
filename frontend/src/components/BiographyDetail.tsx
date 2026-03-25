@@ -1,4 +1,3 @@
-import React from 'react';
 import { useParams } from 'react-router-dom';
 import { heroData } from '../constants/Hero'; 
 import './BiographyDetail.css';

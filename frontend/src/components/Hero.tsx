@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { heroData } from '../constants/Hero';
 import './Hero.css';

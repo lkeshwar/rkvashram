@@ -6,6 +6,8 @@ import ImpactReflections from './components/ImpactReflections';
 // import Inspiration from './components/Inspiration';
 import BiographyDetail from './components/BiographyDetail';
 import Events from './components/Events';
+import VishwaBhavaikyaBhavana from './components/VishwaBhavaikyaBhavana';
+import Donate from './components/Donate';
 
 function App() {
   return (
@@ -29,6 +31,8 @@ function App() {
               }
             />
             <Route path="/biography/:id" element={<BiographyDetail />} />
+            <Route path="/vishwa-bhavaikya-bhavana" element={<VishwaBhavaikyaBhavana />} />
+            <Route path="/donate" element={<Donate />} />
           </Routes>
         </main>
 

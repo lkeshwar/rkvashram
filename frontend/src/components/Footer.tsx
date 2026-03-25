@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   FaWhatsapp,
   FaFacebook,
@@ -9,7 +8,7 @@ import {
 } from 'react-icons/fa';
 import './Footer.css';
 
-const Footer: React.FC = () => {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (

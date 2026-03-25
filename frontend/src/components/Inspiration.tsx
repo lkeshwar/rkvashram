@@ -2,12 +2,17 @@ import React, { useState } from 'react';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import './Inspiration.css';
 
+import vivekananda from '../assets/swami_vevakananda.jpeg';
 import ramakrishna from '../assets/ramakrishna.jpeg';
 import sarada from '../assets/Sharadha_devi.jpeg';
-import vivekananda from '../assets/swami_vevakananda.jpeg';
 
 const Inspiration: React.FC = () => {
     const slides = [
+        {
+            name: "Swami Vivekananda",
+            details: "The great patriot-monk and chief disciple, who carried the message of Vedanta to the world and championed the service of 'Daridra Narayana'.",
+            image: vivekananda
+        },
         {
             name: "Sri Ramakrishna Paramahansa",
             details: "The Prophet of the Modern Age, who emphasized the harmony of all religions and the realization of God as the ultimate goal of life.",
@@ -17,12 +22,8 @@ const Inspiration: React.FC = () => {
             name: "Sri Sarada Devi",
             details: "The Holy Mother, who stood as a symbol of universal motherhood, providing spiritual guidance and unconditional love to all.",
             image: sarada
-        },
-        {
-            name: "Swami Vivekananda",
-            details: "The great patriot-monk and chief disciple, who carried the message of Vedanta to the world and championed the service of 'Daridra Narayana'.",
-            image: vivekananda
         }
+
     ];
 
     const [currentIndex, setCurrentIndex] = useState(0);

@@ -1,0 +1,350 @@
+.vishwa-container.side-by-side-style {
+    padding-top: 80px;
+    padding-bottom: 50px;
+    background: linear-gradient(-45deg, #fff8f0, #ffffff, #fff3e6, #ffffff);
+    background-size: 400% 400%;
+    animation: auraGlow 15s ease infinite;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #2c3e50;
+    overflow-x: hidden;
+}
+
+@keyframes auraGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.vishwa-hero {
+    text-align: center;
+    padding: 30px 20px;
+    background: transparent;
+    color: #2c3e50;
+    margin-bottom: 60px;
+    position: relative;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.vishwa-hero h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.vishwa-hero .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.hero-divider {
+    width: 50px;
+    height: 3px;
+    background: #f26522;
+    margin: 25px auto 0 auto;
+    border-radius: 10px;
+}
+
+.vishwa-main-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Row entrance animations */
+.project-row {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 140px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: revealUp 1s ease-out forwards;
+}
+
+.project-row:nth-child(2) { animation-delay: 0.2s; }
+.project-row:nth-child(3) { animation-delay: 0.4s; }
+
+/* Image styling matching BiographyDetails */
+@keyframes meditativeFloatVishwa {
+  0% { 
+    transform: translateY(0px); 
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.15); 
+  }
+  50% { 
+    transform: translateY(-12px); 
+    box-shadow: 0 25px 50px rgba(242, 101, 34, 0.35); 
+  }
+  100% { 
+    transform: translateY(0px); 
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.15); 
+  }
+}
+
+.project-image-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.project-image-box img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    object-fit: contain;
+    animation: meditativeFloatVishwa 8s ease-in-out infinite;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.project-image-box:hover img {
+    animation-play-state: paused;
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 25px 60px rgba(242, 101, 34, 0.4);
+}
+
+.project-info-box {
+    flex: 1;
+}
+
+.project-info-box h2 {
+    font-size: 2.2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.project-info-box p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.cost-tag {
+    display: inline-block;
+    color: #f26522;
+    padding: 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* MISSION & VISION MODERN CARDS */
+.mission-vision-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 120px;
+}
+
+.modern-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 50px 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    transition: all 0.4s ease;
+    text-align: center;
+    position: relative;
+}
+
+.modern-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(242, 101, 34, 0.1);
+    background: #fff;
+}
+
+.icon-badge {
+    width: 70px;
+    height: 70px;
+    background: #fff4e6;
+    color: #f26522;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-size: 2rem;
+    margin: 0 auto 25px auto;
+    transition: all 0.3s ease;
+}
+
+.modern-card:hover .icon-badge {
+    background: #f26522;
+    color: #fff;
+    transform: rotate(10deg);
+}
+
+.modern-card h3 {
+    font-size: 1.8rem;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+}
+
+.modern-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* APPEAL BLOCK */
+.sacred-appeal-block {
+    text-align: center;
+    padding: 100px 40px;
+    background: #fff;
+    border-radius: 40px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.03);
+    margin-bottom: 120px;
+    position: relative;
+}
+
+.appeal-icon {
+    font-size: 3.5rem;
+    color: #f26522;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.sacred-appeal-block h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.appeal-bar {
+    width: 60px;
+    height: 4px;
+    background: #f26522;
+    margin: 20px auto 40px auto;
+    border-radius: 2px;
+}
+
+.sacred-appeal-block p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+    color: #444;
+    max-width: 850px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* INFRASTRUCTURE WRAP (GRID BASED) */
+.infrastructure-wrap {
+    margin-bottom: 120px;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-head h2 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.section-head p {
+    font-size: 1.2rem;
+    color: #777;
+}
+
+.contributions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.contri-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.contri-item:hover {
+    border-bottom-color: #f26522;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+}
+
+.contri-item .label {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contri-item .value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #f26522;
+}
+
+.tax-benefit-tag {
+    text-align: center;
+    margin-top: 40px;
+    font-style: italic;
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+/* PREMIUM DONATE FOOTER */
+.donate-footer {
+    text-align: center;
+    padding: 60px 0 100px 0;
+}
+
+.premium-donate-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 25px 100px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.premium-donate-btn:hover {
+    background: #f26522;
+    transform: scale(1.05);
+    box-shadow: 0 20px 50px rgba(242, 101, 34, 0.4);
+}
+
+.sub-hint {
+    margin-top: 20px;
+    color: #888;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes revealUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 768px) {
+    .vishwa-hero h1 { font-size: 2.2rem; }
+    .project-row { flex-direction: column; gap: 40px; }
+    .sacred-appeal-block { padding: 60px 20px; }
+    .sacred-appeal-block p { font-size: 1.1rem; }
+    .premium-donate-btn { width: 100%; padding: 20px; }
+}

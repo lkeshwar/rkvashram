@@ -1,8 +1,7 @@
-import React from 'react';
 import { FaClock, FaMapMarkerAlt } from 'react-icons/fa';
 import './Events.css';
 
-const Events: React.FC = () => {
+const Events = () => {
   const eventData = [
     {
       id: 1,

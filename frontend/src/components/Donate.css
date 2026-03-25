@@ -1,0 +1,287 @@
+.donate-page-container {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    background: linear-gradient(-45deg, #f8f9fa, #ffffff, #f1f3f5, #ffffff);
+    background-size: 400% 400%;
+    animation: auraGlow 15s ease infinite;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: #2c3e50;
+    min-height: 100vh;
+}
+
+@keyframes auraGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.donate-hero {
+    text-align: center;
+    padding: 30px 20px;
+
+}
+
+.donate-hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.donate-hero p {
+    font-size: 1.25rem;
+    opacity: 0.7;
+}
+
+.hero-divider-small {
+    width: 60px;
+    height: 4px;
+    background: #f26522;
+    margin: 30px auto 0 auto;
+    border-radius: 10px;
+}
+
+.donate-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 20px;
+}
+
+/* SELECTION VIEW */
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.selection-card {
+    background: #fff;
+    padding: 60px 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 1px solid #f1f1f1;
+}
+
+.selection-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 60px rgba(242, 101, 34, 0.15);
+    border-color: #f26522;
+}
+
+.card-icon {
+    font-size: 3.5rem;
+    color: #f26522;
+    margin-bottom: 25px;
+}
+
+.selection-card h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.selection-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.select-btn {
+    background: #2c3e50;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.selection-card:hover .select-btn {
+    background: #f26522;
+    transform: scale(1.05);
+}
+
+/* DETAIL VIEW */
+.detail-view {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.back-to-selection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    color: #f26522;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+}
+
+.back-to-selection:hover {
+    transform: translateX(-5px);
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 40px;
+}
+
+.donation-method-card {
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.bg-premium {
+    background: #2c3e50;
+    color: #fff;
+}
+
+.method-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: #f26522;
+}
+
+.bg-premium .method-header {
+    color: #f39c12;
+}
+
+.method-details p {
+    font-size: 1.15rem;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+.fcra-tagline {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    color: #f39c12;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: block;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.qr-container-premium {
+    text-align: center;
+}
+
+.placeholder-qr {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px auto;
+    background: #f1f3f5;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+.upi-id-bold {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.info-message {
+    padding: 40px;
+    background: #fff4e6;
+    border-left: 5px solid #f26522;
+    border-radius: 15px;
+}
+
+.info-message h4 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+/* FOOTER */
+.donate-tax-footer {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.badge-80g {
+    display: inline-block;
+    background: #27ae60;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.home-link-btn {
+    margin-top: 30px;
+    background: none;
+    border: 1px solid #eee;
+    padding: 12px 30px;
+    border-radius: 5px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.home-link-btn:hover {
+    color: #1a1a1a;
+    border-color: #1a1a1a;
+}
+
+@media (max-width: 768px) {
+    .selection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .donate-hero h1 {
+        font-size: 2.5rem;
+    }
+}
