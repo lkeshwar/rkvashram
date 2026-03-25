@@ -1,42 +1,69 @@
 import React, { useState } from 'react';
-import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
+import { FaArrowRight, FaArrowLeft, FaInfoCircle } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 import './Inspiration.css';
 
-import vivekananda from '../assets/swami_vevakananda.jpeg';
-import ramakrishna from '../assets/ramakrishna.jpeg';
-import sarada from '../assets/Sharadha_devi.jpeg';
+import vivekananda from '../assets/swamivivekanada.png';
+import ramakrishna from '../assets/ramakrishna.png';
+import sarada from '../assets/sharadhadevi.png';
+
+interface Person {
+    id?: string;
+    name: string;
+    details: string;
+    image: any;
+}
 
 const Inspiration: React.FC = () => {
-    const slides = [
+    const navigate = useNavigate();
+    const slides: Person[] = [
         {
+            id: "swami-vivekananda",
             name: "Swami Vivekananda",
             details: "The great patriot-monk and chief disciple, who carried the message of Vedanta to the world and championed the service of 'Daridra Narayana'.",
             image: vivekananda
         },
         {
+            id: "sri-ramakrishna",
             name: "Sri Ramakrishna Paramahansa",
             details: "The Prophet of the Modern Age, who emphasized the harmony of all religions and the realization of God as the ultimate goal of life.",
             image: ramakrishna
         },
         {
+            id: "sarada-devi",
             name: "Sri Sarada Devi",
             details: "The Holy Mother, who stood as a symbol of universal motherhood, providing spiritual guidance and unconditional love to all.",
             image: sarada
+        },
+        {
+            name: "Swami Brahmananda",
+            details: "Considered the spiritual son of Sri Ramakrishna, he was the first president of the Ramakrishna Order and a guide for all seekers.",
+            image: vivekananda // Placeholder as no image available
+        },
+        {
+            name: "Swami Shivananda",
+            details: "Known as Mahapurush Maharaj, he was a direct disciple who served as the second president and emphasized intense meditation and service.",
+            image: ramakrishna // Placeholder as no image available
+        },
+        {
+            name: "Swami Akhandananda",
+            details: "A pioneer in rural service, he dedicated his life to serving the poor and the sick, embodying the ideal of 'Seva' as 'Worship'.",
+            image: sarada // Placeholder as no image available
         }
-
     ];
 
-    const [currentIndex, setCurrentIndex] = useState(0);
+    const [startIndex, setStartIndex] = useState(0);
+    const visibleCount = 3;
 
     const prevSlide = () => {
-        if (currentIndex > 0) {
-            setCurrentIndex(currentIndex - 1);
+        if (startIndex > 0) {
+            setStartIndex(startIndex - 1);
         }
     };
 
     const nextSlide = () => {
-        if (currentIndex < slides.length - 1) {
-            setCurrentIndex(currentIndex + 1);
+        if (startIndex + visibleCount < slides.length) {
+            setStartIndex(startIndex + 1);
         }
     };
 
@@ -44,43 +71,48 @@ const Inspiration: React.FC = () => {
         <section className="inspiration-section">
             <h2 className="inspiration-heading">Inspiration to Us</h2>
 
-            <div className="inspiration-slider">
-                <div className="inspiration-card">
-                    {/* Left Side: Content */}
-                    <div className="inspiration-content">
-                        <h3 className="inspiration-name">{slides[currentIndex].name}</h3>
-                        <p className="inspiration-details">{slides[currentIndex].details}</p>
-                    </div>
+            <div className="inspiration-slider-wrapper">
+                <button
+                    className={`slider-arrow prev ${startIndex === 0 ? 'disabled' : ''}`}
+                    onClick={prevSlide}
+                    disabled={startIndex === 0}
+                >
+                    <FaArrowLeft />
+                </button>
 
-                    {/* Right Side: Image */}
-                    <div className="inspiration-image-container">
-                        <img
-                            src={slides[currentIndex].image}
-                            alt={slides[currentIndex].name}
-                            className="inspiration-img"
-                        />
-                    </div>
+                <div className="inspiration-grid">
+                    {slides.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
+                        <div key={idx} className="inspiration-card-modern">
+                            <div className="card-image-wrapper">
+                                <img src={person.image} alt={person.name} className="card-img" />
+                            </div>
+                            <div className="card-info">
+                                <h3>{person.name}</h3>
+                                <p>{person.details}</p>
+                                {person.id && (
+                                    <button
+                                        className="learn-more-btn"
+                                        onClick={() => navigate(`/biography/${person.id}`)}
+                                    >
+                                        Learn More
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    ))}
                 </div>
 
-                {/* Conditional Navigation Arrows */}
-                <div className="slider-arrows">
-                    {/* Only show Left Arrow if NOT on the first slide */}
-                    {currentIndex > 0 && (
-                        <button className="nav-arrow prev" onClick={prevSlide} aria-label="Previous Slide">
-                            <FaArrowLeft />
-                        </button>
-                    )}
-
-                    {/* Only show Right Arrow if NOT on the last slide */}
-                    {currentIndex < slides.length - 1 && (
-                        <button className="nav-arrow next" onClick={nextSlide} aria-label="Next Slide">
-                            <FaArrowRight />
-                        </button>
-                    )}
-                </div>
+                <button
+                    className={`slider-arrow next ${startIndex + visibleCount >= slides.length ? 'disabled' : ''}`}
+                    onClick={nextSlide}
+                    disabled={startIndex + visibleCount >= slides.length}
+                >
+                    <FaArrowRight />
+                </button>
             </div>
         </section>
     );
 };
 
 export default Inspiration;
+

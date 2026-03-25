@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import ImpactReflections from './components/ImpactReflections';
-// import Inspiration from './components/Inspiration';
+import Inspiration from './components/Inspiration';
 import BiographyDetail from './components/BiographyDetail';
 import Events from './components/Events';
 import VishwaBhavaikyaBhavana from './components/VishwaBhavaikyaBhavana';
@@ -24,8 +24,8 @@ function App() {
               element={
                 <>
                   <Hero />
+                  <Inspiration />
                   <ImpactReflections />
-                  {/* <Inspiration/> */}
                   <Events />
                 </>
               }
