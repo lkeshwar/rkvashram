@@ -1,126 +1,187 @@
 .inspiration-section {
-    padding: 80px 20px;
-    background-color: #fff;
+    padding: 150px 5% 70px 5%;
+    background: linear-gradient(to bottom, #ffffff, #fffdfa);
     text-align: center;
+    overflow: hidden;
 }
 
 .inspiration-heading {
     color: #f26522;
-    font-size: 2.2rem;
-    margin-bottom: 40px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 60px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
 }
 
-.inspiration-slider {
-    max-width: 1100px;
+.inspiration-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: #f26522;
+    border-radius: 2px;
+}
+
+.inspiration-slider-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1300px;
     margin: 0 auto;
     position: relative;
 }
 
-.inspiration-card {
-    display: flex;
-    background: #fdfaf5;
-    /* Subtle cream background */
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-    min-height: 450px;
-    position: relative;
+.inspiration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    flex: 1;
+    transition: all 0.5s ease;
 }
 
-/* Left Side */
-.inspiration-content {
-    flex: 1;
-    padding: 60px;
+.inspiration-card-modern {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    text-align: left;
+    height: 100%;
 }
 
-.inspiration-name {
-    color: #333;
-    font-size: 1.8rem;
-    margin-bottom: 20px;
-    border-bottom: 3px solid #f26522;
-    width: fit-content;
-    padding-bottom: 10px;
+.inspiration-card-modern:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(242, 101, 34, 0.15);
 }
 
-.inspiration-details {
-    color: #555;
-    font-size: 1.1rem;
-    line-height: 1.8;
-}
-
-/* Right Side */
-.inspiration-image-container {
-    flex: 1;
+.card-image-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 40px auto 0 auto;
+    border-radius: 50%;
     overflow: hidden;
-    width:100px
-
+    border: 4px solid #f26522;
+    box-shadow: 0 10px 25px rgba(242, 101, 34, 0.2);
 }
 
-.inspiration-img {
+.card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s ease;
 }
 
-.inspiration-slider {
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative; /* Context for absolute arrows */
+.inspiration-card-modern:hover .card-img {
+    transform: scale(1.15);
 }
 
-.nav-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+.card-info {
+    padding: 25px 30px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    font-weight: 700;
+    position: relative;
+}
+
+.card-info p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.learn-more-btn {
+    align-self: center;
+    background: transparent;
+    color: #f26522;
+    border: 2px solid #f26522;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-top: auto;
+}
+
+.learn-more-btn:hover {
     background: #f26522;
     color: white;
-    border: none;
-    width: 50px;
-    height: 50px;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(242, 101, 34, 0.3);
+}
+
+.info-icon {
+    font-size: 1rem;
+}
+
+.slider-arrow {
+    background: white;
+    color: #f26522;
+    border: 2px solid #f26522;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    z-index: 10;
+    font-size: 1.4rem;
     transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.nav-arrow:hover {
-    background: black;
-    transform: translateY(-50%) scale(1.1);
+.slider-arrow:hover:not(.disabled) {
+    background: #f26522;
+    color: white;
+    transform: scale(1.1);
 }
 
-/* Position arrows at the exact ends */
-.nav-arrow.prev {
-    left: -115px;
+.slider-arrow.disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+    border-color: #ddd;
+    color: #ddd;
 }
 
-.nav-arrow.next {
-    right: -115px;
-}
-
-/* Tablet/Mobile Adjustments */
-@media (max-width: 1200px) {
-    .nav-arrow.prev { left: 10px; }
-    .nav-arrow.next { right: 10px; }
+@media (max-width: 1024px) {
+    .inspiration-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    /* Hide 3rd card on smaller screens if needed, 
+       but for now let's just make it wrap or show 2 */
 }
 
 @media (max-width: 768px) {
-    .nav-arrow {
-        top: auto;
-        bottom: 20px;
-        transform: none;
+    .inspiration-grid {
+        grid-template-columns: 1fr;
     }
-    .nav-arrow.prev { left: 20px; }
-    .nav-arrow.next { right: 20px; }
+    .inspiration-slider-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .slider-arrow {
+        order: 2; /* Move arrows below the grid */
+        display: none; /* Usually hide arrows on mobile if using touch scroll, but for simplicity let's hide or keep 1 */
+    }
 }

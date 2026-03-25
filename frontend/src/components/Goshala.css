@@ -1,0 +1,21 @@
+.goshala-bottom-block {
+    margin-top: 80px;
+    background: #fdfaf5;
+    padding: 60px 40px;
+    border-radius: 40px;
+    text-align: center;
+    border: 1px dashed rgba(242, 101, 34, 0.4);
+}
+
+.goshala-bottom-block h2 {
+    color: #f26522;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.goshala-bottom-block p {
+    font-size: 1.25rem;
+    color: #444;
+    max-width: 800px;
+    margin: 0 auto;
+}

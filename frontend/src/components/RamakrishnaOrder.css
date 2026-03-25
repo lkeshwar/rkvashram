@@ -1,0 +1,136 @@
+.order-container {
+    padding: 120px 20px;
+    min-height: 100vh;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.aura-bg {
+    background: linear-gradient(-45deg, #fff8f0, #ffffff, #fff3e6, #ffffff);
+    background-size: 400% 400%;
+    animation: auraGlowOrder 15s ease infinite;
+}
+
+@keyframes auraGlowOrder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.order-hero {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 80px auto;
+}
+
+.order-hero h1 {
+    font-size: 3.5rem;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.hero-divider {
+    width: 60px;
+    height: 4px;
+    background: #f26522;
+    margin: 0 auto 20px auto;
+    border-radius: 2px;
+}
+
+.order-hero .subtitle {
+    font-size: 1.25rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.order-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.order-section {
+    text-align: center;
+    margin-bottom: 80px;
+    background: white;
+    padding: 60px 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+}
+
+.motto-text {
+    font-size: 2.2rem;
+    color: #f26522;
+    font-weight: 800;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.motto-desc {
+    font-size: 1.1rem;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.order-card {
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-10px);
+}
+
+.order-card h3 {
+    color: #f26522;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.order-card p {
+    color: #444;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.order-history {
+    background: #111;
+    color: #fff;
+    padding: 80px 60px;
+    border-radius: 40px;
+    line-height: 1.8;
+}
+
+.order-history h2 {
+    color: #f26522;
+    margin-bottom: 30px;
+    font-size: 2.4rem;
+}
+
+.order-history p {
+    margin-bottom: 25px;
+    font-size: 1.15rem;
+    color: #ccc;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .order-grid { grid-template-columns: 1fr; }
+    .order-hero h1 { font-size: 2.5rem; }
+    .motto-text { font-size: 1.6rem; }
+    .order-history { padding: 40px 20px; }
+}

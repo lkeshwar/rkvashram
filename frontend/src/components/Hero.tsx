@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { heroData } from '../constants/Hero';
 import './Hero.css';
@@ -11,15 +10,16 @@ const Hero = () => {
       <div className="hero-grid">
         {heroData.map((item) => (
           <div key={item.id} className="hero-card">
-            <div
-              className="card-image"
-              style={{ backgroundImage: `url(${item.image})` }}
-            ></div>
+            <div className="card-image-wrapper">
+              <img src={item.image} alt={item.title} className="hero-img" />
+            </div>
 
             <div className="card-content">
-              <p className="subtitle">{item.subtitle}</p>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <div className="text-section">
+                <p className="subtitle">{item.subtitle}</p>
+                <h3>{item.title}</h3>
+                <p className="hero-desc">{item.description}</p>
+              </div>
 
               <button
                 className="learn-more-btn"

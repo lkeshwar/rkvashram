@@ -1,0 +1,107 @@
+.math-container {
+    padding: 120px 20px;
+    min-height: 100vh;
+}
+
+.math-hero {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.math-hero h1 {
+    font-size: 3.5rem;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.math-hero .subtitle {
+    font-size: 1.4rem;
+    color: #f26522;
+    font-weight: 600;
+}
+
+.math-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.math-intro {
+    background: white;
+    padding: 60px 40px;
+    border-radius: 30px;
+    margin-bottom: 60px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+}
+
+.math-intro p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+.math-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.feature-item {
+    background: #fff;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(242, 101, 34, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: scale(1.05);
+    background: #fffdfa;
+    border-color: #f26522;
+}
+
+.feature-item h3 {
+    color: #f26522;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.daily-schedule {
+    text-align: center;
+}
+
+.daily-schedule h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.schedule-card {
+    background: #111;
+    color: white;
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.schedule-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+    font-size: 1.1rem;
+}
+
+.schedule-row:last-child {
+    border-bottom: none;
+}
+
+.schedule-row span:first-child {
+    color: #f26522;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .math-hero h1 { font-size: 2.5rem; }
+}

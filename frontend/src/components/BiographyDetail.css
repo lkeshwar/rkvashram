@@ -1,38 +1,77 @@
 .detail-container {
   min-height: 100vh;
-  background: #fff;
   padding: 120px 5% 50px;
   color: #333;
+  /* Meditative Background Animation */
+  background: linear-gradient(-45deg, #fff8f0, #ffecd9, #ffffff, #fff3e6);
+  background-size: 400% 400%;
+  animation: auraGlow 15s ease infinite;
 }
 
-.back-btn {
-  background: none;
-  border: 1px solid #f26522;
-  color: #f26522;
-  padding: 8px 20px;
-  cursor: pointer;
-  border-radius: 4px;
-  margin-bottom: 30px;
-  font-weight: 600;
+@keyframes auraGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes meditativeFloat2D {
+  0% { 
+    transform: translateY(0px); 
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.15); 
+  }
+  50% { 
+    transform: translateY(-12px); 
+    box-shadow: 0 25px 50px rgba(242, 101, 34, 0.35); 
+  }
+  100% { 
+    transform: translateY(0px); 
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.15); 
+  }
+}
+
+.detail-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .detail-layout {
   display: flex;
+  flex-direction: column; /* Image top, text bottom */
+  align-items: center; /* Center horizontally */
   gap: 50px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.detail-image img {
   width: 100%;
-  max-width: 400px;
-  border-radius: 10px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
 }
 
-.detail-text h1 {
-  font-size: 3rem;
-  margin: 10px 0;
+.detail-image-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.main-bio-img {
+  width: 100%;
+  max-width: 400px; /* Reduced size */
+  border-radius: 20px;
+  object-fit: contain;
+  animation: meditativeFloat2D 8s ease-in-out infinite;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.main-bio-img:hover {
+  animation-play-state: paused;
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 25px 60px rgba(242, 101, 34, 0.4);
+}
+
+.detail-info-section {
+  width: 100%;
+  max-width: 800px; /* Constrain text width so it's readable */
+  text-align: center; /* Center the headers and divider */
+}
+
+.detail-info-section h1 {
+  font-size: 3.5rem;
+  margin: 15px 0;
   color: #1a1a1a;
 }
 
@@ -40,21 +79,37 @@
   color: #f26522;
   letter-spacing: 2px;
   font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.1rem;
 }
 
-.primary-info {
-  font-size: 1.2rem;
-  line-height: 1.6;
-  font-style: italic;
+.divider {
+  height: 4px;
+  width: 70px;
+  background-color: #f26522;
+  margin: 20px auto 30px; /* Centered */
+  border-radius: 2px;
+}
+
+.description-lead {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  font-weight: 500;
+  color: #444;
   margin-bottom: 20px;
+  text-align: left; /* Align readable text blocks to left */
 }
 
-.long-description p {
+.description-full {
+  font-size: 1.1rem;
   line-height: 1.8;
-  margin-bottom: 15px;
+  color: #555;
+  text-align: left; /* Keep long multi-paragraph text left-aligned */
+  white-space: pre-line;
 }
 
-@media (max-width: 768px) {
-  .detail-layout { flex-direction: column; }
-  .detail-image img { max-width: 100%; }
+@media (max-width: 900px) {
+  .detail-info-section h1 {
+    font-size: 2.5rem;
+  }
 }

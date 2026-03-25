@@ -1,26 +1,34 @@
-/* Hero.css */
+/* Hero. */
 
 .hero-container {
-  background: radial-gradient(circle at center, #2c1a05 0%, #050505 100%);
-  /* Slightly warmer dark background */
-  padding-top: 150px;
-  /* Space for your fixed Navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #fff8f0, #ffffff, #fff3e6, #ffffff);
+  background-size: 400% 400%;
+  animation: auraGlowHero 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+  padding: 150px 20px 70px 20px;
 }
 
-/* Star Animation */
+@keyframes auraGlowHero {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Star Animation - removed for consistency with light background */
 .hero-container::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
-    radial-gradient(1.5px 1.5px at 100px 80px, #fff, rgba(0, 0, 0, 0));
-  background-size: 250px 250px;
-  animation: starsTwinkle 4s infinite alternate;
-  opacity: 0.3;
+  display: none;
 }
 
 @keyframes starsTwinkle {
@@ -46,139 +54,99 @@
 }
 
 .hero-card {
-  background: #111111;
-  border-radius: 15px;
+  background: #fff;
+  border-radius: 20px;
   overflow: hidden;
-  /* This clips the image to the card's corners */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
   position: relative;
-  border: 1px solid #333;
-  max-width: 280px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  max-width: 320px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
 }
 
 .hero-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-15px) scale(1.03);
+  border-color: #f26522;
+  box-shadow: 0 20px 50px rgba(242, 101, 34, 0.15);
 }
 
-/* THE FIX: Remove wrapper and set card-image to full width/height of its section */
-.card-image {
+.card-image-wrapper {
   width: 100%;
-  height: 380px; 
-  background-size: cover;
-  background-position: top center;
-  background-repeat: no-repeat;
-  transition: transform 0.5s ease;
-  background-color: #1a1a1a; /* Fallback color */
+  height: 280px;
+  background: #fdfaf5;
+  /* Subtle cream background for image loader */
+  overflow: hidden;
+  position: relative;
 }
 
-.hero-card:hover .card-image {
-  transform: scale(1.05);
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s ease;
+}
+
+.hero-card:hover .hero-img {
+  transform: scale(1.1);
 }
 
 .card-content {
-  padding: 20px;
-  color: #ffffff;
-  background: #111111;
-  /* Ensure content matches card background */
+  padding: 30px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
 }
 
-.card-content h3 {
-  margin: 0 0 10px 0;
-  color: #fff;
-  font-size: 1.3rem;
-  /* Slightly smaller text for narrower card */
-}
-
-.card-content p {
-  color: #b0b0b0;
-  line-height: 1.5;
-  font-size: 0.9rem;
-}
-
-.active-border {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 15px;
-  border: 3px solid #007bff;
-  /* Or use item.color if you pass it */
-  box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
-  pointer-events: none;
-  z-index: 10;
-}
-
-.learn-more-btn {
-  margin-top: 15px;
-  padding: 10px 20px;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  width: 100%;
-  font-size: 0.85rem;
-}
-
-.extra-info {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #444;
-  font-size: 0.85rem;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-in-out forwards;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.text-section {
+  flex-grow: 1;
+  margin-bottom: 20px;
 }
 
 .card-content .subtitle {
   color: #f26522;
-  font-weight: 600;
-  font-size: 0.8rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.card-content h3 {
+  margin: 0 0 15px 0;
+  color: #1a1a1a;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.hero-desc {
+  color: #555;
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin: 0;
 }
 
 .learn-more-btn {
-  margin-top: 15px;
-  padding: 12px 20px;
   background-color: #f26522;
-  /* Theme Orange */
-  color: white;
+  color: #fff;
+  padding: 14px 28px;
   border: none;
-  border-radius: 5px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 1rem;
   cursor: pointer;
-  font-weight: 700;
   width: 100%;
-  font-size: 0.9rem;
-  transition: background 0.3s ease, transform 0.2s;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(242, 101, 34, 0.2);
 }
 
 .learn-more-btn:hover {
   background-color: #d4541a;
-  transform: scale(1.02);
-}
-
-.card-image {
-  background-size: cover;
-  /* Changed to cover for better portrait display */
-  background-position: top center;
-  height: 380px;
+  box-shadow: 0 6px 20px rgba(242, 101, 34, 0.3);
+  transform: translateY(-2px);
 }
