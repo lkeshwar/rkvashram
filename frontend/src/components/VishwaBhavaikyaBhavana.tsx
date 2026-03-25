@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { FaBullseye, FaLightbulb, FaHandsHelping } from 'react-icons/fa';
+import { FaBullseye, FaLightbulb, FaHandsHelping, FaRulerCombined, FaCoins } from 'react-icons/fa';
 import './VishwaBhavaikyaBhavana.css';
 import temple1 from '../assets/temple1.jpeg';
 import temple2 from '../assets/temple2.jpeg';
@@ -28,11 +28,23 @@ const VishwaBhavaikyaBhavana = () => {
                         <div className="project-info-box">
                             <h2>Sadhu Nivas & Annapurna Nilaya</h2>
                             <p>
-                                A silent sanctuary for the monastic members who dedicate their lives to the service of humanity. 
-                                This facility provides the necessary solitude for spiritual practices and a community kitchen 
-                                (Annapurna Nilaya) to provide nutritional support to the resident monks and visiting seekers.
+                                A residential quarter for monks and a well-equipped kitchen at
+                                the Ashram premises. This facility will provide the monks with a
+                                peaceful environment for spiritual practice and service, while
+                                ensuring wholesome meals for devotees, residents and visitors.
                             </p>
-                            <div className="cost-tag">Estimated Cost: ₹2.36 Crore</div>
+                            <div className="project-stats">
+                                <div className="stat-item">
+                                    <FaRulerCombined className="stat-icon" />
+                                    <span className="stat-label">Total Built-up Area:</span>
+                                    <span className="stat-value">5840.12 Sq. Ft.</span>
+                                </div>
+                                <div className="stat-item">
+                                    <FaCoins className="stat-icon" />
+                                    <span className="stat-label">Estimated Investment:</span>
+                                    <span className="stat-value">₹2.36 Crore</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -44,12 +56,25 @@ const VishwaBhavaikyaBhavana = () => {
                         <div className="project-info-box">
                             <h2>Shrine & Auditorium</h2>
                             <p>
-                                The heart of the Vishwa Bhavaikya Bhavana. A grand prayer hall designed for meditation, 
-                                bhajans, and deep silence. Adjacent to the shrine is a state-of-the-art auditorium 
-                                that will host spiritual discourses, educational seminars, and cultural programs aimed 
-                                at values-based social transformation.
+                                A beautiful shrine and auditorium are being constructed to host
+                                prayers, meditation, discourses, and cultural activities. The
+                                shrine will serve as a spiritual center for devotees, fostering
+                                inner peace and devotion. The auditorium will provide space for
+                                lectures, youth programs, and community gatherings. Together,
+                                they will nurture spiritual growth and social harmony.
                             </p>
-                            <div className="cost-tag">Estimated Cost: ₹7.5 Crore</div>
+                            <div className="project-stats">
+                                <div className="stat-item">
+                                    <FaRulerCombined className="stat-icon" />
+                                    <span className="stat-label">Total Built-up Area:</span>
+                                    <span className="stat-value">6984.13 Sq. Ft.</span>
+                                </div>
+                                <div className="stat-item">
+                                    <FaCoins className="stat-icon" />
+                                    <span className="stat-label">Estimated Investment:</span>
+                                    <span className="stat-value">₹7.5 Crore</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -61,12 +86,28 @@ const VishwaBhavaikyaBhavana = () => {
                         <div className="project-info-box">
                             <h2>Administration & Library</h2>
                             <p>
-                                A repository of wisdom and the operational base of the Ashrama. This section will house 
-                                a comprehensive library of spiritual literature, emphasizing the teachings of Sri Ramakrishna, 
-                                Holy Mother Sri Sarada Devi, and Swami Vivekananda, along with modern administrative 
-                                facilities to coordinate various service activities.
+                                An administrative block, library, guest house, and dormitory are
+                                also coming up within the Ashram premises. The administrative
+                                block will support the smooth functioning of all activities and
+                                services. The library will house a rich collection of spiritual,
+                                cultural, and educational resources for seekers and students.
+                                The guest house and dormitory will offer comfortable
+                                accommodation for devotees, visitors, and participants of
+                                retreats, enabling them to experience the Ashram's serene
+                                atmosphere.
                             </p>
-                            <div className="cost-tag">Estimated Cost: ₹2 Crore</div>
+                            <div className="project-stats">
+                                <div className="stat-item">
+                                    <FaRulerCombined className="stat-icon" />
+                                    <span className="stat-label">Total Built-up Area:</span>
+                                    <span className="stat-value">2781.69 Sq. Ft.</span>
+                                </div>
+                                <div className="stat-item">
+                                    <FaCoins className="stat-icon" />
+                                    <span className="stat-label">Estimated Investment:</span>
+                                    <span className="stat-value">₹2 Crore</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -93,8 +134,8 @@ const VishwaBhavaikyaBhavana = () => {
                         <h2>A Sacred Appeal</h2>
                         <div className="appeal-bar"></div>
                         <p>
-                            We invite you to be a part of this noble endeavor. Every contribution, whether big or small, 
-                            is an investment in the spiritual and cultural future of our community. Your support enables 
+                            We invite you to be a part of this noble endeavor. Every contribution, whether big or small,
+                            is an investment in the spiritual and cultural future of our community. Your support enables
                             us to translate the lofty ideals of universal brotherhood into a tangible sanctuary for all.
                         </p>
                     </div>
@@ -104,38 +145,43 @@ const VishwaBhavaikyaBhavana = () => {
                             <h2>Infrastructure Contributions</h2>
                             <p>Meaningful ways to sponsor special units of the new facility</p>
                         </div>
-                        
-                        <div className="contributions-grid">
-                            <div className="contri-item">
-                                <span className="label">Auditorium (Full)</span>
-                                <span className="value">₹ 50,00,000/-</span>
+
+                        <div className="contributions-chart">
+                            <div className="chart-header">
+                                <span className="header-item">Infrastructure Unit</span>
+                                <span className="header-price">Investment Amount</span>
                             </div>
-                            <div className="contri-item">
-                                <span className="label">Temple Gopura</span>
-                                <span className="value">₹ 30,00,000/-</span>
-                            </div>
-                            <div className="contri-item">
-                                <span className="label">Monastic Room</span>
-                                <span className="value">₹ 6,00,000/-</span>
-                            </div>
-                            <div className="contri-item">
-                                <span className="label">Prayer Column</span>
-                                <span className="value">₹ 5,00,000/-</span>
-                            </div>
-                            <div className="contri-item">
-                                <span className="label">Temple Step</span>
-                                <span className="value">₹ 15,000/-</span>
-                            </div>
-                            <div className="contri-item">
-                                <span className="label">Building Sq. Ft.</span>
-                                <span className="value">₹ 5,000/-</span>
-                            </div>
+                            
+                            {[
+                                { label: "Gopura (Full)", value: "₹ 30,00,000/-", weight: 100 },
+                                { label: "One Room", value: "₹ 6,00,000/-", weight: 60 },
+                                { label: "Parapet (Corner Gopura)", value: "₹ 5,00,000/-", weight: 55 },
+                                { label: "Per Column", value: "₹ 4,00,000/-", weight: 50 },
+                                { label: "Per Beam", value: "₹ 1,50,000/-", weight: 35 },
+                                { label: "Gopura (Per Feet)", value: "₹ 1,50,000/-", weight: 35 },
+                                { label: "Window", value: "₹ 25,000/-", weight: 20 },
+                                { label: "One Step", value: "₹ 10,000/-", weight: 15 },
+                                { label: "Parapet Running Length", value: "₹ 10,000/-", weight: 15 },
+                                { label: "Shrine (Per Sq. Ft.)", value: "₹ 10,000/-", weight: 15 },
+                                { label: "Wall (Per Sq. Ft.)", value: "₹ 5,000/-", weight: 10 },
+                                { label: "Muchiige (Per Sq. Ft.)", value: "₹ 3,500/-", weight: 8 },
+                                { label: "Sadhu Nivas (Per Sq. Ft.)", value: "₹ 3,000/-", weight: 7 }
+                            ].map((item, idx) => (
+                                <div key={idx} className="chart-row">
+                                    <div className="chart-info">
+                                        <span className="chart-label">{item.label}</span>
+                                        <div className="chart-visual">
+                                            <div className="visual-bar" style={{ width: `${item.weight}%` }}></div>
+                                        </div>
+                                    </div>
+                                    <span className="chart-value">{item.value}</span>
+                                </div>
+                            ))}
                         </div>
-                        
+
                         <p className="tax-benefit-tag">*Applicable for 80G tax benefits</p>
                     </div>
 
-                    {/* Donate Action */}
                     <div className="donate-footer">
                         <button className="premium-donate-btn" onClick={() => navigate('/donate')}>
                             Contribute Now

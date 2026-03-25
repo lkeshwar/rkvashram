@@ -36,115 +36,203 @@
 }
 
 .column-right {
-  /* Empty column occupies space to maintain symmetry */
+  text-align: left;
+  padding-left: 20px;
 }
 
 .footer-column h3 {
-  color: #e67e22;
+  color: #f26522;
   margin-bottom: 25px;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-column h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: #f26522;
+}
+
+.column-middle h3::after {
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Contact Styling */
 .contact-container {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }
 
 .contact-text {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #ccc;
-  font-weight: 500;
+  line-height: 1.6;
 }
 
 .org-name {
   color: #ffffff;
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin-bottom: 5px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
 }
 
 .icon-align {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 15px;
 }
 
 .contact-icon {
-  color: #e67e22;
-  font-size: 1.1rem;
-  margin-top: 3px;
+  color: #f26522;
+  font-size: 1.2rem;
+  margin-top: 4px;
   flex-shrink: 0;
+}
+
+/* ASHRAMA HOURS */
+.hours-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.hour-row {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.hour-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #f26522;
+  margin: 0;
+  font-weight: 700;
+}
+
+.hour-time {
+  font-size: 1rem;
+  color: #fff;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* FOOTER LINKS */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 20px;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.link-icon {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.footer-nav-link {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.footer-nav-link:hover {
+  color: #f26522;
+  transform: translateX(5px);
 }
 
 /* Social Icons */
 .social-trigger {
-  margin-top: 10px;
-  padding-top: 15px;
-  border-top: 1px solid #333;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
 }
 
 .social-icons-wrapper {
   display: flex;
-  gap: 15px;
-  margin-top: 10px;
+  gap: 20px;
+  margin-top: 15px;
 }
 
 .social-icon {
-  font-size: 1.5rem;
-  color: #ccc;
-  transition: all 0.3s ease;
+  font-size: 1.6rem;
+  color: #888;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .social-icon:hover {
-  transform: translateY(-3px);
+  transform: translateY(-5px) scale(1.1);
 }
 
-.social-icon.wa:hover {
-  color: #25D366;
-}
-
-.social-icon.fb:hover {
-  color: #1877F2;
-}
-
-.social-icon.yt:hover {
-  color: #FF0000;
-}
+.social-icon.wa:hover { color: #25D366; }
+.social-icon.fb:hover { color: #1877F2; }
+.social-icon.yt:hover { color: #FF0000; }
 
 /* Map */
 .map-wrapper {
   width: 100%;
-  border-radius: 8px;
+  border-radius: 15px;
   overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease;
+}
+
+.map-wrapper:hover {
+  transform: scale(1.02);
 }
 
 .footer-bottom {
   width: 100%;
-  border-top: 1px solid #333;
-  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 30px 0;
+  background: #110906;
   text-align: center;
 }
 
 .copyright-link {
   text-decoration: none;
-  display: inline-block;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.copyright-link:hover {
+  opacity: 1;
 }
 
 .copyright-link p {
-  font-size: 0.85rem;
-  color: #777;
+  font-size: 0.9rem;
+  color: #fff;
   margin: 0;
+  letter-spacing: 0.5px;
 }
 
-/* Hover effect to show it's interactive */
-.copyright-link:hover p {
-  color: #e67e22;
-  text-decoration: underline;
+@media (max-width: 1024px) {
+  .footer-container { flex-direction: column; gap: 50px; text-align: center; }
+  .column-middle { border: none; padding: 0; }
+  .column-left, .column-right { padding: 0; align-items: center; }
+  .icon-align, .hour-row, .link-item { justify-content: center; }
+  .footer-column h3::after { left: 50%; transform: translateX(-50%); }
 }
