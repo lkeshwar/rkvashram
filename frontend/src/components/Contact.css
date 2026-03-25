@@ -1,0 +1,86 @@
+.contact-page-container {
+    padding: 120px 20px 80px 20px;
+    min-height: 100vh;
+}
+
+.contact-hero {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.contact-hero h1 {
+    font-size: 3.5rem;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.contact-hero .subtitle {
+    font-size: 1.25rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.contact-main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.info-item {
+    background: white;
+    padding: 50px 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.info-item:hover {
+    transform: translateY(-8px);
+    border-color: #f26522;
+}
+
+.icon-wrap {
+    width: 60px;
+    height: 60px;
+    background: #fff4e6;
+    color: #f26522;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    margin: 0 auto 20px auto;
+}
+
+.info-item h3 {
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.info-item p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+.map-section {
+    padding: 20px;
+    background: white;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+}
+
+@media (max-width: 768px) {
+    .contact-hero h1 { font-size: 2.5rem; }
+    .info-item { padding: 30px 20px; }
+}

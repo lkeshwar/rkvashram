@@ -68,8 +68,8 @@ const Inspiration: React.FC = () => {
     };
 
     return (
-        <section className="inspiration-section">
-            <h2 className="inspiration-heading">Inspiration to Us</h2>
+        <section id="inspiration" className="inspiration-section">
+            <h2 className="inspiration-heading">Our Inspiration</h2>
 
             <div className="inspiration-slider-wrapper">
                 <button

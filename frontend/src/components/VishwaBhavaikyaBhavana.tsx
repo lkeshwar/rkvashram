@@ -120,12 +120,25 @@ const VishwaBhavaikyaBhavana = () => {
                         <div className="modern-card mission">
                             <div className="icon-badge"><FaBullseye /></div>
                             <h3>Mission</h3>
-                            <p>To become a luminous center of spiritual harmony where seekers experience their innate divinity through Jnana, Bhakti, Karma, and Yoga.</p>
+                            <p>To become a luminous center of spiritual harmony—where
+                                seekers of all faiths experience their innate divinity, study and
+                                prac ce the synthesis of Jnana, Bhak , Karma, and Yoga, and
+                                transcend boundaries of creed and culture to embrace the
+                                oneness of existence.
+                                (Mo vated by Swami Vivekananda’s ideal of “preaching unto
+                                mankind their divinity” and the goal of universal harmony)</p>
                         </div>
                         <div className="modern-card vision">
                             <div className="icon-badge"><FaLightbulb /></div>
                             <h3>Vision</h3>
-                            <p>To foster individual liberation and collective welfare through selfless service—"service to man as worship of God".</p>
+                            <p>To foster individual libera on and collec ve welfare—through
+                                selfless service (“service to man as worship of God”), spiritual
+                                educa on, and compassionate outreach—embodying the
+                                mo o Ātmano mokṣārthaṃ jagat hitāya ca: “For one’s own
+                                salva on and for the welfare of the world.” Core principles
+                                include recognizing the poten al divinity of every individual
+                                and harmonizing diverse religious tradi ons through prac cal
+                                Vedanta.</p>
                         </div>
                     </div>
 
@@ -134,10 +147,31 @@ const VishwaBhavaikyaBhavana = () => {
                         <h2>A Sacred Appeal</h2>
                         <div className="appeal-bar"></div>
                         <p>
-                            We invite you to be a part of this noble endeavor. Every contribution, whether big or small,
-                            is an investment in the spiritual and cultural future of our community. Your support enables
-                            us to translate the lofty ideals of universal brotherhood into a tangible sanctuary for all.
+                            We invite you to be a part of a sacred endeavor at the
+                            Ramakrishna Vivekananda Ashram.
+                            A new shrine, auditorium, monks’ quarters, kitchen,
+                            library, guest house, and other facili es are taking shape
+                            to serve as a center for prayer, medita on, learning, and
+                            service.
+                            These spaces will nurture spiritual growth, provide
+                            educa on, and offer hospitality to seekers and devotees
+                            from all walks of life.
+                            Your generous contribu on will help us to complete this
+                            vision—crea ng a place where inner peace meets selfless
+                            ac on.
+                            Every dona on, big or small, is a step towards upli ing
+                            lives and preserving the ideals of Sri Ramakrishna, Holy
+                            Mother Sharada Devi, and Swami Vivekananda.
+                            Join hands with us in building not just structures, but a
+                            legacy of harmony, devo on, and service for genera ons
+                            to come
                         </p>
+                        <div className="appeal-signature">
+                            <p>Yours in the service of the Lord,</p>
+                            <div className="signature-name">Swami Tejasananda</div>
+                            <div className="signature-title">President</div>
+                            <div className="signature-org">Ramakrishna – Vivekananda Ashrama Hubballi</div>
+                        </div>
                     </div>
 
                     <div className="infrastructure-wrap">
@@ -151,7 +185,7 @@ const VishwaBhavaikyaBhavana = () => {
                                 <span className="header-item">Infrastructure Unit</span>
                                 <span className="header-price">Investment Amount</span>
                             </div>
-                            
+
                             {[
                                 { label: "Gopura (Full)", value: "₹ 30,00,000/-", weight: 100 },
                                 { label: "One Room", value: "₹ 6,00,000/-", weight: 60 },

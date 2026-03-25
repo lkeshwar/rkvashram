@@ -57,9 +57,17 @@ const Navbar = () => {
                 onMouseLeave={handleMouseLeave}>
               About Us <span className="arrow">▾</span>
               <ul className={`dropdown-menu ${activeDropdown === 'about' ? 'show' : ''}`}>
-                <li>Ramakrishna Order</li>
-                <li>Hubballi Math</li>
-                <li>Our Inspiration</li>
+                <li onClick={() => { navigate('/ramakrishna-order'); setActiveDropdown(null); }}>Ramakrishna Order</li>
+                <li onClick={() => { navigate('/hubballi-math'); setActiveDropdown(null); }}>Hubballi Math</li>
+                <li onClick={() => { 
+                    if(location.pathname === '/') {
+                        document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        navigate('/');
+                        setTimeout(() => document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' }), 100);
+                    }
+                    setActiveDropdown(null); 
+                }}>Our Inspiration</li>
               </ul>
             </li>
 
@@ -68,10 +76,10 @@ const Navbar = () => {
                 onMouseLeave={handleMouseLeave}>
               Activities <span className="arrow">▾</span>
               <ul className={`dropdown-menu ${activeDropdown === 'activities' ? 'show' : ''}`}>
-                <li>Spiritual Discourse</li>
-                <li>Education</li>
-                <li>Human excellence</li>
-                <li>Rural and agricultural development</li>
+                <li onClick={() => { navigate('/spiritual-discourse'); setActiveDropdown(null); }}>Spiritual Discourse</li>
+                <li onClick={() => { navigate('/education'); setActiveDropdown(null); }}>Education</li>
+                <li onClick={() => { navigate('/human-excellence'); setActiveDropdown(null); }}>Human excellence</li>
+                <li onClick={() => { navigate('/rural-development'); setActiveDropdown(null); }}>Rural and agricultural development</li>
               </ul>
             </li>
 
@@ -81,8 +89,18 @@ const Navbar = () => {
             >
               Vishwa Bhavaikya Bhavana
             </li>
-            <li className="nav-item">Goshala</li>
-            <li className="nav-item">Contact Us</li>
+            <li 
+              className={`nav-item ${location.pathname === '/goshala' ? 'active' : ''}`}
+              onClick={() => navigate('/goshala')}
+            >
+              Goshala
+            </li>
+            <li 
+              className={`nav-item ${location.pathname === '/contact' ? 'active' : ''}`}
+              onClick={() => navigate('/contact')}
+            >
+              Contact Us
+            </li>
             <li className="nav-item">
               <button className="donate-btn" onClick={() => navigate('/donate')}>Donate</button>
             </li>
