@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom';
 import { FaBullseye, FaLightbulb, FaHandsHelping, FaRulerCombined, FaCoins } from 'react-icons/fa';
 import './VishwaBhavaikyaBhavana.css';
-import temple1 from '../assets/temple1.jpeg';
-import temple2 from '../assets/temple2.jpeg';
-import temple3 from '../assets/temple3.jpeg';
+import sadhu_nivasa from '../assets/sadhu_nivasa_annapurna_nilaya.png';
+import shrine from '../assets/shrine.jpeg';
+import auditorium from '../assets/auditorium.jpeg';
+import admin_nilaya from '../assets/admin_nilaya.png';
 
 const VishwaBhavaikyaBhavana = () => {
     const navigate = useNavigate();
@@ -23,7 +24,7 @@ const VishwaBhavaikyaBhavana = () => {
                     {/* Row 1: Sadhu Nivas */}
                     <div className="project-row">
                         <div className="project-image-box">
-                            <img src={temple1} alt="Sadhu Nivas" />
+                            <img src={sadhu_nivasa} alt="Sadhu Nivas" />
                         </div>
                         <div className="project-info-box">
                             <h2>Sadhu Nivas & Annapurna Nilaya</h2>
@@ -50,8 +51,9 @@ const VishwaBhavaikyaBhavana = () => {
 
                     {/* Row 2: Shrine & Auditorium */}
                     <div className="project-row">
-                        <div className="project-image-box">
-                            <img src={temple2} alt="Shrine and Auditorium" />
+                        <div className="project-image-box dual-images">
+                            <img src={auditorium} alt="Auditorium" className="auditorium-img" />
+                            <img src={shrine} alt="Shrine" className="shrine-img" />
                         </div>
                         <div className="project-info-box">
                             <h2>Shrine & Auditorium</h2>
@@ -81,7 +83,7 @@ const VishwaBhavaikyaBhavana = () => {
                     {/* Row 3: Admin & Library */}
                     <div className="project-row">
                         <div className="project-image-box">
-                            <img src={temple3} alt="Administration and Library" />
+                            <img src={admin_nilaya} alt="Administration and Library" />
                         </div>
                         <div className="project-info-box">
                             <h2>Administration & Library</h2>

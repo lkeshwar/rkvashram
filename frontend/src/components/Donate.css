@@ -285,3 +285,58 @@
         font-size: 2.5rem;
     }
 }
+
+.online-payment-option {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px dashed #ddd;
+    text-align: center;
+}
+
+.payment-gateway-btn {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 30px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.razorpay-btn {
+    background: #3395ff;
+    color: white;
+}
+
+.razorpay-btn:hover {
+    background: #2380e5;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(51, 149, 255, 0.3);
+}
+
+.stripe-btn {
+    background: #635bff;
+    color: white;
+}
+
+.stripe-btn:hover {
+    background: #5444e4;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99, 91, 255, 0.3);
+}
+
+.gateway-support {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 500;
+}
+
+.stripe-card .method-header {
+    color: #635bff;
+}

@@ -56,12 +56,16 @@ const Donate = () => {
                                     </div>
                                     <div className="donation-method-card glass-card">
                                         <div className="method-header">
-                                            <FaQrcode /> <h3>UPI Payment</h3>
+                                            <FaQrcode /> <h3>Online & UPI</h3>
                                         </div>
                                         <div className="qr-container-premium">
                                             <div className="placeholder-qr">QR CODE</div>
                                             <p className="upi-id-bold">ashrama@canara</p>
                                             <p className="upi-hint-text">GPay, PhonePe, Paytm accepted</p>
+                                        </div>
+                                        <div className="online-payment-option razorpay-option">
+                                            <button className="payment-gateway-btn razorpay-btn">Pay via Razorpay</button>
+                                            <p className="gateway-support">NetBanking, Cards, Wallets</p>
                                         </div>
                                     </div>
                                 </>
@@ -78,6 +82,15 @@ const Donate = () => {
                                             <p><strong>SWIFT Code:</strong> SBININBB001</p>
                                             <p><strong>IFSC Code:</strong> SBIN0000691</p>
                                             <p><strong>Account Name:</strong> Ramakrishna Vivekananda Ashrama</p>
+                                        </div>
+                                    </div>
+                                    <div className="donation-method-card glass-card stripe-card">
+                                        <div className="method-header">
+                                            <FaGlobeAmericas /> <h3>International Online Pay</h3>
+                                        </div>
+                                        <div className="online-payment-option stripe-option">
+                                            <button className="payment-gateway-btn stripe-btn">Pay via Stripe</button>
+                                            <p className="gateway-support">International Debit/Credit Cards</p>
                                         </div>
                                     </div>
                                     <div className="info-message">

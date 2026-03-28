@@ -2,14 +2,18 @@
 
 .hero-container {
   display: flex;
+  flex-direction: column;
+  /* Stack quote and grid */
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  /* Start from top to accommodate quote */
   background: linear-gradient(-45deg, #fff8f0, #ffffff, #fff3e6, #ffffff);
   background-size: 400% 400%;
   animation: auraGlowHero 15s ease infinite;
   position: relative;
   overflow: hidden;
-  padding: 150px 20px 70px 20px;
+  padding: 130px 20px 50px 20px;
+  /* Reduced from 160/80 */
 }
 
 @keyframes auraGlowHero {
@@ -39,6 +43,47 @@
   to {
     opacity: 0.5;
   }
+}
+
+.hero-quote-section {
+  text-align: center;
+  margin-top: -20px;
+  margin-bottom: 22px;
+  max-width: 800px;
+  width: 90%;
+  position: relative;
+  z-index: 2;
+}
+
+.main-quote {
+  font-size: 1.5rem;
+  font-weight: 300;
+  font-style: italic;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.quote-author {
+  display: block;
+  font-size: 0.95rem;
+  color: #f26522;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.quote-author::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background-color: #f26522;
+  vertical-align: middle;
+  margin-right: 15px;
+  margin-bottom: 3px;
 }
 
 .hero-grid {
@@ -75,7 +120,8 @@
 
 .card-image-wrapper {
   width: 100%;
-  height: 280px;
+  height: 180px;
+  /* Reduced from 220px to 180px */
   background: #fdfaf5;
   /* Subtle cream background for image loader */
   overflow: hidden;
@@ -95,7 +141,8 @@
 }
 
 .card-content {
-  padding: 30px;
+  padding: 20px;
+  /* Reduced from 30px */
   background: #fff;
   display: flex;
   flex-direction: column;
@@ -149,4 +196,35 @@
   background-color: #d4541a;
   box-shadow: 0 6px 20px rgba(242, 101, 34, 0.3);
   transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-container {
+    padding: 120px 20px 60px 20px;
+  }
+
+  .main-quote {
+    font-size: 1.8rem;
+    line-height: 1.4;
+  }
+
+  .hero-quote-section {
+    margin-bottom: 40px;
+  }
+
+  .hero-grid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-quote {
+    font-size: 1.5rem;
+  }
+
+  .quote-author {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
 }

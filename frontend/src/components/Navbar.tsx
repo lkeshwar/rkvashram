@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import logo from '../assets/logo.png';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -7,11 +8,23 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [showDinachari, setShowDinachari] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleMouseEnter = (menu: string) => setActiveDropdown(menu);
-  const handleMouseLeave = () => setActiveDropdown(null);
+  const handleMouseEnter = (menu: string) => {
+    if (window.innerWidth > 1024) setActiveDropdown(menu);
+  };
+  const handleMouseLeave = () => {
+    if (window.innerWidth > 1024) setActiveDropdown(null);
+  };
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleDinachari = () => setShowDinachari(!showDinachari);
+
+  const handleDropdownClick = (menu: string) => {
+    if (window.innerWidth <= 1024) {
+      setActiveDropdown(activeDropdown === menu ? null : menu);
+    }
+  };
 
   return (
     <header className="header-wrapper">
@@ -23,7 +36,7 @@ const Navbar = () => {
               🕒 View Detailed Dinachari
             </span>
           </div>
-          
+
           <div className="top-bar-item center">
             <strong>Visiting Hours:</strong> 8:30 AM – 12:00 PM | 4:00 PM – 8:00 PM
           </div>
@@ -38,71 +51,82 @@ const Navbar = () => {
 
       <nav className="navbar">
         <div className="nav-container">
-          <div className="nav-logo-section">
+          <div className="nav-logo-section" onClick={() => navigate('/')}>
+            <img src={logo} alt="Ramakrishna Vivekananda Ashram Logo" className="nav-logo" />
             <div className="nav-title">
               Ramakrishna Vivekananda Ashram <br />
               <span>Hubballi</span>
             </div>
           </div>
 
-          <ul className="nav-links">
-            <li 
+          <button className={`mobile-menu-toggle ${isMenuOpen ? 'open' : ''}`} onClick={toggleMenu}>
+            <span className="bar"></span>
+            <span className="bar"></span>
+            <span className="bar"></span>
+          </button>
+
+          <ul className={`nav-links ${isMenuOpen ? 'open' : ''}`}>
+            <li
               className={`nav-item ${location.pathname === '/' ? 'active' : ''}`}
-              onClick={() => navigate('/')}
+              onClick={() => { navigate('/'); setIsMenuOpen(false); }}
             >
               Home
             </li>
-            <li className="nav-item dropdown-trigger" 
-                onMouseEnter={() => handleMouseEnter('about')} 
-                onMouseLeave={handleMouseLeave}>
+            <li className={`nav-item dropdown-trigger ${activeDropdown === 'about' ? 'active-drop' : ''}`}
+              onMouseEnter={() => handleMouseEnter('about')}
+              onMouseLeave={handleMouseLeave}
+              onClick={() => handleDropdownClick('about')}>
               About Us <span className="arrow">▾</span>
               <ul className={`dropdown-menu ${activeDropdown === 'about' ? 'show' : ''}`}>
-                <li onClick={() => { navigate('/ramakrishna-order'); setActiveDropdown(null); }}>Ramakrishna Order</li>
-                <li onClick={() => { navigate('/hubballi-math'); setActiveDropdown(null); }}>Hubballi Math</li>
-                <li onClick={() => { 
-                    if(location.pathname === '/') {
-                        document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                        navigate('/');
-                        setTimeout(() => document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' }), 100);
-                    }
-                    setActiveDropdown(null); 
+                <li onClick={(e) => { e.stopPropagation(); navigate('/ramakrishna-order'); setActiveDropdown(null); setIsMenuOpen(false); }}>Ramakrishna Order</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/hubballi-math'); setActiveDropdown(null); setIsMenuOpen(false); }}>Hubballi Math</li>
+                <li onClick={(e) => {
+                  e.stopPropagation();
+                  if (location.pathname === '/') {
+                    document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    navigate('/');
+                    setTimeout(() => document.getElementById('inspiration')?.scrollIntoView({ behavior: 'smooth' }), 100);
+                  }
+                  setActiveDropdown(null);
+                  setIsMenuOpen(false);
                 }}>Our Inspiration</li>
               </ul>
             </li>
 
-            <li className="nav-item dropdown-trigger" 
-                onMouseEnter={() => handleMouseEnter('activities')} 
-                onMouseLeave={handleMouseLeave}>
+            <li className={`nav-item dropdown-trigger ${activeDropdown === 'activities' ? 'active-drop' : ''}`}
+              onMouseEnter={() => handleMouseEnter('activities')}
+              onMouseLeave={handleMouseLeave}
+              onClick={() => handleDropdownClick('activities')}>
               Activities <span className="arrow">▾</span>
               <ul className={`dropdown-menu ${activeDropdown === 'activities' ? 'show' : ''}`}>
-                <li onClick={() => { navigate('/spiritual-discourse'); setActiveDropdown(null); }}>Spiritual Discourse</li>
-                <li onClick={() => { navigate('/education'); setActiveDropdown(null); }}>Education</li>
-                <li onClick={() => { navigate('/human-excellence'); setActiveDropdown(null); }}>Human excellence</li>
-                <li onClick={() => { navigate('/rural-development'); setActiveDropdown(null); }}>Rural and agricultural development</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/spiritual-discourse'); setActiveDropdown(null); setIsMenuOpen(false); }}>Spiritual Discourse</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/education'); setActiveDropdown(null); setIsMenuOpen(false); }}>Education</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/human-excellence'); setActiveDropdown(null); setIsMenuOpen(false); }}>Human excellence</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/rural-development'); setActiveDropdown(null); setIsMenuOpen(false); }}>Rural and agricultural development</li>
               </ul>
             </li>
 
-            <li 
+            <li
               className={`nav-item ${location.pathname === '/vishwa-bhavaikya-bhavana' ? 'active' : ''}`}
-              onClick={() => navigate('/vishwa-bhavaikya-bhavana')}
+              onClick={() => { navigate('/vishwa-bhavaikya-bhavana'); setIsMenuOpen(false); }}
             >
               Vishwa Bhavaikya Bhavana
             </li>
-            <li 
+            <li
               className={`nav-item ${location.pathname === '/goshala' ? 'active' : ''}`}
-              onClick={() => navigate('/goshala')}
+              onClick={() => { navigate('/goshala'); setIsMenuOpen(false); }}
             >
               Goshala
             </li>
-            <li 
+            <li
               className={`nav-item ${location.pathname === '/contact' ? 'active' : ''}`}
-              onClick={() => navigate('/contact')}
+              onClick={() => { navigate('/contact'); setIsMenuOpen(false); }}
             >
               Contact Us
             </li>
             <li className="nav-item">
-              <button className="donate-btn" onClick={() => navigate('/donate')}>Donate</button>
+              <button className="donate-btn" onClick={() => { navigate('/donate'); setIsMenuOpen(false); }}>Donate</button>
             </li>
           </ul>
         </div>

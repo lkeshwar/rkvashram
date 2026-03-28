@@ -1,6 +1,8 @@
 import React from 'react';
 import './Activities.css';
 import './Goshala.css';
+import cows from '../assets/cows.jpeg';
+import cowsWithPeople from '../assets/cows_with_people.jpeg';
 
 const Goshala: React.FC = () => {
     return (
@@ -12,6 +14,15 @@ const Goshala: React.FC = () => {
             </div>
 
             <div className="activity-content">
+                <div className="goshala-images-grid">
+                    <div className="goshala-img-box">
+                        <img src={cows} alt="Cows in Goshala" />
+                    </div>
+                    <div className="goshala-img-box">
+                        <img src={cowsWithPeople} alt="Go-Seva at Goshala" />
+                    </div>
+                </div>
+
                 <section className="activity-intro">
                     <p>The Cow is revered as a symbol of life and sustenance in Indian culture. Our Goshala at Hubballi Ashrama provides a protective and nurturing environment for several cows, focused on the preservation of indigenous breeds and the production of pure dairy products for Ashrama use.</p>
                 </section>

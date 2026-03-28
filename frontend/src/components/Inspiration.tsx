@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { FaArrowRight, FaArrowLeft, FaInfoCircle } from 'react-icons/fa';
+import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import './Inspiration.css';
-
-import vivekananda from '../assets/swamivivekanada.png';
-import ramakrishna from '../assets/ramakrishna.png';
-import sarada from '../assets/sharadhadevi.png';
+import purushottamananda from '../assets/Purushottama_Maharaja.png';
+import raghuveeranandji from '../assets/Swami_Raghuveeranandji.png';
+import tejasanandji from '../assets/Swami_Tejasanandji_President.png';
 
 interface Person {
     id?: string;
@@ -18,37 +17,22 @@ const Inspiration: React.FC = () => {
     const navigate = useNavigate();
     const slides: Person[] = [
         {
-            id: "swami-vivekananda",
-            name: "Swami Vivekananda",
-            details: "The great patriot-monk and chief disciple, who carried the message of Vedanta to the world and championed the service of 'Daridra Narayana'.",
-            image: vivekananda
+            id: "swami-purushottamananda",
+            name: "Swami Purushottamananda",
+            details: "A dedicated monk who served with intense devotion and simple living, inspiring countless spiritual seekers through his guidance.",
+            image: purushottamananda
         },
         {
-            id: "sri-ramakrishna",
-            name: "Sri Ramakrishna Paramahansa",
-            details: "The Prophet of the Modern Age, who emphasized the harmony of all religions and the realization of God as the ultimate goal of life.",
-            image: ramakrishna
+            id: "swami-raghuveeranandji",
+            name: "Swami Raghuveeranandji",
+            details: "He dedicated his life to the service of the mission, contributing significantly to the spiritual and welfare activities of the Ashrama.",
+            image: raghuveeranandji
         },
         {
-            id: "sarada-devi",
-            name: "Sri Sarada Devi",
-            details: "The Holy Mother, who stood as a symbol of universal motherhood, providing spiritual guidance and unconditional love to all.",
-            image: sarada
-        },
-        {
-            name: "Swami Brahmananda",
-            details: "Considered the spiritual son of Sri Ramakrishna, he was the first president of the Ramakrishna Order and a guide for all seekers.",
-            image: vivekananda // Placeholder as no image available
-        },
-        {
-            name: "Swami Shivananda",
-            details: "Known as Mahapurush Maharaj, he was a direct disciple who served as the second president and emphasized intense meditation and service.",
-            image: ramakrishna // Placeholder as no image available
-        },
-        {
-            name: "Swami Akhandananda",
-            details: "A pioneer in rural service, he dedicated his life to serving the poor and the sick, embodying the ideal of 'Seva' as 'Worship'.",
-            image: sarada // Placeholder as no image available
+            id: "swami-tejasanandaji",
+            name: "Swami Tejasanandaji",
+            details: "Former President who guided the Ashrama with wisdom and compassion, upholding the spiritual heritage of Sri Ramakrishna.",
+            image: tejasanandji
         }
     ];
 
@@ -83,7 +67,11 @@ const Inspiration: React.FC = () => {
                 <div className="inspiration-grid">
                     {slides.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
                         <div key={idx} className="inspiration-card-modern">
-                            <div className="card-image-wrapper">
+                            <div
+                                className="card-image-wrapper"
+                                onClick={() => person.id && navigate(`/biography/${person.id}`)}
+                                style={{ cursor: person.id ? 'pointer' : 'default' }}
+                            >
                                 <img src={person.image} alt={person.name} className="card-img" />
                             </div>
                             <div className="card-info">
@@ -115,4 +103,3 @@ const Inspiration: React.FC = () => {
 };
 
 export default Inspiration;
-

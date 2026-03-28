@@ -96,15 +96,57 @@
     width: 100%;
     max-width: 500px;
     border-radius: 20px;
-    object-fit: contain;
+    object-fit: cover;
     animation: meditativeFloatVishwa 8s ease-in-out infinite;
-    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.15);
+}
+
+.project-image-box.dual-images {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 0;
+}
+
+.project-image-box.dual-images img {
+    width: 90%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    max-width: 450px;
+    box-shadow: 0 15px 35px rgba(242, 101, 34, 0.12);
+}
+
+.auditorium-img {
+    transform: rotate(-1deg);
+    z-index: 2;
+}
+
+.shrine-img {
+    transform: rotate(1deg);
+    z-index: 1;
+}
+
+.project-image-box.dual-images:hover img {
+    animation-play-state: paused;
+    transform: rotate(0) scale(1.1);
+    opacity: 1;
+    z-index: 10;
+    box-shadow: 0 40px 80px rgba(242, 101, 34, 0.35);
+}
+
+.project-image-box.dual-images img:hover {
+    z-index: 50;
+    transform: scale(1.12) rotate(0);
 }
 
 .project-image-box:hover img {
     animation-play-state: paused;
     transform: translateY(-5px) scale(1.03);
     box-shadow: 0 25px 60px rgba(242, 101, 34, 0.4);
+}
+
+.project-image-box:not(.dual-images) img:hover {
+    transform: translateY(-10px) scale(1.05);
 }
 
 .project-info-box {
@@ -459,9 +501,33 @@
 @keyframes revealUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 768px) {
-    .vishwa-hero h1 { font-size: 2.2rem; }
-    .project-row { flex-direction: column; gap: 40px; }
-    .sacred-appeal-block { padding: 60px 20px; }
-    .sacred-appeal-block p { font-size: 1.1rem; }
-    .premium-donate-btn { width: 100%; padding: 20px; }
+    .vishwa-hero h1 { font-size: 2.5rem; }
+    .vishwa-hero .subtitle { font-size: 1rem; letter-spacing: 2px; }
+    .project-row { 
+        flex-direction: column !important; 
+        gap: 50px; 
+        margin-bottom: 100px;
+        text-align: center;
+    }
+    .project-row:nth-child(even) {
+        flex-direction: column !important; /* Always column on mobile */
+    }
+    .project-image-box { width: 100%; order: -1; } /* Image always on top */
+    .project-image-box.dual-images img { width: 95%; max-width: 100%; }
+    .project-image-box.dual-images { gap: 25px; padding: 20px 0; }
+    
+    .project-info-box h2 { font-size: 1.8rem; }
+    .project-stats { grid-template-columns: repeat(2, 1fr); text-align: left; }
+    
+    .sacred-appeal-block { padding: 40px 20px; }
+    .sacred-appeal-block h2 { font-size: 2.2rem; }
+    .sacred-appeal-block p { font-size: 1.2rem; }
+    
+    .premium-donate-btn { width: 100%; padding: 20px; font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+    .vishwa-hero h1 { font-size: 2rem; }
+    .project-stats { grid-template-columns: 1fr; }
+    .modern-card { padding: 30px 20px; }
 }

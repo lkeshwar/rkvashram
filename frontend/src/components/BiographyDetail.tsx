@@ -11,12 +11,31 @@ const BiographyDetail = () => {
     return <div className="detail-container">Person not found</div>;
   }
 
+  const hasHighlights = person.lifeDates || person.birthPlace;
+
   return (
     <div className="detail-container">
       <div className="detail-wrapper">
         <div className="detail-layout">
           <div className="detail-image-section">
             <img src={person.image} alt={person.title} className="main-bio-img" />
+            
+            {hasHighlights && (
+              <div className="bio-highlights">
+                {person.lifeDates && (
+                  <div className="highlight-item">
+                    <span className="highlight-label">Life:</span>
+                    <span className="highlight-value">{person.lifeDates}</span>
+                  </div>
+                )}
+                {person.birthPlace && (
+                  <div className="highlight-item">
+                    <span className="highlight-label" style={{ minWidth: '40px' }}>Born:</span>
+                    <span className="highlight-value">{person.birthPlace}</span>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
           
           <div className="detail-info-section">
@@ -24,7 +43,11 @@ const BiographyDetail = () => {
             <h1>{person.title}</h1>
             <div className="divider"></div>
             <p className="description-lead">{person.description}</p>
-            <p className="description-full">{person.moreInfo}</p>
+            <div className="biography-content">
+              {person.paragraphs.map((para, index) => (
+                <p key={index} className="description-full">{para}</p>
+              ))}
+            </div>
           </div>
         </div>
       </div>

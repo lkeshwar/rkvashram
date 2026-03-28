@@ -10,7 +10,7 @@ const Events = () => {
       time: "8:00 AM - 12:00 PM",
       location: "Universal Temple",
       description: "Special Puja, Bhajans, and Discourse on the significance of the Guru.",
-      image: "https://via.placeholder.com/400x250?text=Guru+Purnima" 
+      image: "/src/assets/placeholder.png" // Temporary until correctly moved or linked
     },
     {
       id: 2,
@@ -19,7 +19,7 @@ const Events = () => {
       time: "10:00 AM - 4:00 PM",
       location: "Vishwa Bhavaikya Bhavana",
       description: "A day dedicated to empowering youth through the teachings of Swami Vivekananda.",
-      image: "https://via.placeholder.com/400x250?text=Youth+Convention"
+      image: "/src/assets/placeholder.png"
     },
     {
       id: 3,
@@ -28,7 +28,7 @@ const Events = () => {
       time: "6:00 AM - 6:00 PM",
       location: "Ashrama Premises",
       description: "Guided meditation, scriptural classes, and silent contemplation.",
-      image: "https://via.placeholder.com/400x250?text=Sadhana+Shivira"
+      image: "/src/assets/placeholder.png"
     }
   ];
 

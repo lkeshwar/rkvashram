@@ -5,10 +5,19 @@ import './Hero.css';
 const Hero = () => {
   const navigate = useNavigate();
 
+  // Only display the Holy Trio (First 3 items) in the Hero grid
+  const mainFigures = heroData.slice(0, 3);
+
   return (
     <section className="hero-container">
+      <div className="hero-quote-section">
+        <div className="quote-content">
+          <p className="main-quote">"Everything Is Easy When You Are Busy, But Nothing Is Easy When You Are Lazy"</p>
+          <span className="quote-author">Swami Vivekananda</span>
+        </div>
+      </div>
       <div className="hero-grid">
-        {heroData.map((item) => (
+        {mainFigures.map((item) => (
           <div key={item.id} className="hero-card">
             <div className="card-image-wrapper">
               <img src={item.image} alt={item.title} className="hero-img" />
