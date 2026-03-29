@@ -16,22 +16,22 @@ const Contact: React.FC = () => {
                     <div className="info-item">
                         <div className="icon-wrap"><FaMapMarkerAlt /></div>
                         <h3>Address</h3>
-                        <p>Ramakrishna Vivekananda Ashrama<br />
-                        Keshwapur, Hubballi<br />
-                        Dharwad, Karnataka 580023, India</p>
+                        <p>Ramakrishna-Vivekananda Ashrama<br />
+                        Jnanakalpa, 3rd Main, 5th Cross<br />
+                        Kalyananagar, Vidyanagar, Hubballi-580031.</p>
                     </div>
 
                     <div className="info-item">
                         <div className="icon-wrap"><FaPhoneAlt /></div>
                         <h3>Phone</h3>
-                        <p>+91 (836) 223 3700<br />
+                        <p>Ph: 6363396228, 9448730183<br />
                         Office: 09:00 AM – 11:30 AM | 04:30 PM – 07:30 PM</p>
                     </div>
 
                     <div className="info-item">
                         <div className="icon-wrap"><FaEnvelope /></div>
                         <h3>Email</h3>
-                        <p>info@rkvahubballi.org<br />
+                        <p>hubli.ashrama@gmail.com<br />
                         hubli@rkmm.org</p>
                     </div>
 
@@ -46,7 +46,7 @@ const Contact: React.FC = () => {
                 <div className="map-section">
                     <iframe 
                         title="RKV Ashrama Hubballi Map"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m12!1m3!1d15383.56455551325!2d75.145037!3d15.352458000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb8d72855555555%3A0xe5a3e104191d9061!2sRamakrishna%20Vivekananda%20Ashram!5e0!3m2!1sen!2sin!4v1711388123456!5m2!1sen!2sin" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.7818!2d75.148!3d15.352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb8d7!2sRamakrishna-Vivekananda%20Ashrama!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" 
                         width="100%" 
                         height="450" 
                         style={{ border: 0, borderRadius: '30px' }} 

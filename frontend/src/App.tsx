@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
@@ -20,6 +21,7 @@ import Contact from './components/Contact';
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <div className="app-container">
         <header className="navbar-fixed">
           <Navbar />

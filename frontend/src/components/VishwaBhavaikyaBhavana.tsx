@@ -5,6 +5,8 @@ import sadhu_nivasa from '../assets/sadhu_nivasa_annapurna_nilaya.png';
 import shrine from '../assets/shrine.jpeg';
 import auditorium from '../assets/auditorium.jpeg';
 import admin_nilaya from '../assets/admin_nilaya.png';
+import bhoomi_puja from '../assets/bhoomi_pooja.png';
+import shanthi_homa from '../assets/shanthi_homa.png';
 
 const VishwaBhavaikyaBhavana = () => {
     const navigate = useNavigate();
@@ -173,6 +175,35 @@ const VishwaBhavaikyaBhavana = () => {
                             <div className="signature-name">Swami Tejasananda</div>
                             <div className="signature-title">President</div>
                             <div className="signature-org">Ramakrishna – Vivekananda Ashrama Hubballi</div>
+                        </div>
+                    </div>
+
+                    <div className="bhoomi-pooja-section">
+                        <div className="section-head-centered">
+                            <h2>Bhoomi Puja and Vastu shanti at Vishwa Bhavakya Bhavan</h2>
+                            <p>February 18-19, 2026 • Kalyan Nagar Premises</p>
+                        </div>
+
+                        <div className="bhoomi-content-row">
+                            <div className="bhoomi-gallery-box">
+                                <div className="gallery-main-item">
+                                    <img src={bhoomi_puja} alt="Bhoomi Puja Ceremony" className="gallery-img-primary" />
+                                </div>
+                                <div className="gallery-main-item">
+                                    <img src={shanthi_homa} alt="Vastu Shanti Homa" className="gallery-img-primary" />
+                                </div>
+                            </div>
+                            <div className="bhoomi-text-box">
+                                <p>
+                                    To promote equality, peace, and togetherness, Ramakrishna Vivekananda Ashram has planned the construction of **“Vishwa Bhavakya Bhavan”** at its Kalyan Nagar premises, Hubli. The temple is expected to be completed within three years.
+                                </p>
+                                <p>
+                                    As part of the commencement ceremonies, **Vastu Shanti Homa** was performed on 18 February 2026, followed by **Bhoomi Puja** at 8:00 a.m. on 19 February 2026, attended by heads of nearby Ramakrishna Ashramas and distinguished public achievers.
+                                </p>
+                                <p>
+                                    On the same day, Ramakrishna Paramahamsa Jayanthi was celebrated at Kalyan Nagar Samudaya Bhavan, drawing over 300 devotees for Vishnu Sahasranama Japa, bhajans, pravachana by Swamy Tejasanandji, and prasad distribution.
+                                </p>
+                            </div>
                         </div>
                     </div>
 

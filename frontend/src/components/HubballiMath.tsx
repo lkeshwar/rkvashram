@@ -1,6 +1,8 @@
 import React from 'react';
 import './HubballiMath.css';
 
+import old_ashrama from '../assets/old_ashrama.jpeg';
+
 const HubballiMath: React.FC = () => {
     return (
         <div className="math-container aura-bg">
@@ -11,24 +13,38 @@ const HubballiMath: React.FC = () => {
             </div>
 
             <div className="math-content">
-                <section className="math-intro">
-                    <p>The Hubballi Ashrama is a branch center of the Ramakrishna Order, dedicated to spreading the message of Vedanta and serving the local community through various spiritual and social activities.</p>
+                <section className="math-history-origin">
+                    <div className="history-card">
+                        <div className="history-image-box">
+                            <img src={old_ashrama} alt="Old Ashrama Building" className="old-ashrama-img" />
+                        </div>
+                        <div className="history-text-box">
+                            <h2>Our Humble Beginnings</h2>
+                            <p>
+                                Ramakrishna-Vivekananda Ashrama is a unique spiritual organization, which aims
+                                at the harmony of religions, harmony of the ancient and the modern, spiritual fulfillment, all-round development of human faculties, social equality, and peace for
+                                all humanity, without any distinctions of creed, caste, race or nationality.
+                            </p>
+                            <p>
+                                Inspired by life and teachings of prophetic monk **Swami Vivekananda**,
+                                Ramakrishna Vivekananda Ashrama was started with the blessings of **Rev. Swami
+                                Purushottamanandji Maharaj** in the year 2002 on 13th May. The Ashrama was initially located in a
+                                small house generously permitted to be used by **Dr. Prof Revankar (IIT Bombay)** in
+                                Kalyananagara, Hubballi.
+                            </p>
+                            <p>
+                                **Swami Raghuveeranandji**, as the president, is shouldering
+                                the responsibilities of the ashrama. There are young and energetic brahmacharis who
+                                have dedicated their life for this noble cause. Ashrama conducts its activities with
+                                the motto, *‘Atmano mokshartham Jagat hitaya cha’* (for the liberation of oneself and
+                                for the good of humanity).
+                            </p>
+                            <p>
+                                There are sincere and large groups of students, professionals and devotees who dedicate their valuable time for the activities of the ashram. Thus, ashrama is teemed with good human resources, who have volunteered themselves partly or fully, to work for the common goal of developing a sustainable, peaceful and healthy society.
+                            </p>
+                        </div>
+                    </div>
                 </section>
-
-                <div className="math-features">
-                    <div className="feature-item">
-                        <h3>Temple</h3>
-                        <p>A serene space for prayer and meditation, featuring the holy presence of Sri Ramakrishna, Holy Mother Sri Sarada Devi, and Swami Vivekananda.</p>
-                    </div>
-                    <div className="feature-item">
-                        <h3>Library</h3>
-                        <p>Housing a wide range of spiritual books, journals, and literature related to the Ramakrishna Order and Indian culture.</p>
-                    </div>
-                    <div className="feature-item">
-                        <h3>Book Stall</h3>
-                        <p>Offering publications from Advaita Ashrama and Sri Ramakrishna Math, Chennai, in multiple languages including Kannada, English, and Sanskrit.</p>
-                    </div>
-                </div>
 
                 <div className="daily-schedule">
                     <h2>ಆಶ್ರಮದ ದಿನಚರಿ / Ashram Routine</h2>
@@ -40,7 +56,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Auspiciousness to the Holy Trio</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">5:00 - 7:30 AM</div>
                             <div className="schedule-details">
@@ -48,7 +63,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Chanting of Vedic mantras, Sri Vishnu Sahasranama, and bhajans</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">8:30 - 10:00 AM</div>
                             <div className="schedule-details">
@@ -56,7 +70,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Traditional worship of Lord Ramakrishna Paramahamsa</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">4:00 PM</div>
                             <div className="schedule-details">
@@ -64,7 +77,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Offerings to Lord Sri Ramakrishna Paramahamsa and Darshan for the public</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">5:45 - 7:20 PM</div>
                             <div className="schedule-details">
@@ -72,7 +84,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Recitation, Bhajan and Meditation of Sri Lalitha Sahasranama</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">8:00 PM</div>
                             <div className="schedule-details">
@@ -80,7 +91,6 @@ const HubballiMath: React.FC = () => {
                                 <p className="schedule-en">Offerings, end of Darshan, and Vedic mantra chanting lessons</p>
                             </div>
                         </div>
-
                         <div className="schedule-row">
                             <div className="schedule-time">9:15 - 10:00 PM</div>
                             <div className="schedule-details">
