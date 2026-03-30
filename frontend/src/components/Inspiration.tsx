@@ -1,47 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import './Inspiration.css';
-import purushottamananda from '../assets/Purushottama_Maharaja.png';
-import raghuveeranandji from '../assets/Swami_Raghuveeranandji.png';
-import tejasanandji from '../assets/Swami_Tejasanandji_President.png';
 
 interface Person {
     id?: string;
     titleLine: string;
     nameLine: string;
     details: string;
-    image: any;
+    image: string;
 }
+
+const API_BASE_URL = 'http://localhost:8000';
 
 const Inspiration: React.FC = () => {
     const navigate = useNavigate();
-    const slides: Person[] = [
-        {
-            id: "swami-purushottamananda",
-            titleLine: "Srimat Swami",
-            nameLine: "Purushottamananda ji Maharaj",
-            details: "Inspiration to all. A dedicated monk who served with intense devotion and simple living, inspiring countless spiritual seekers through his guidance.",
-            image: purushottamananda
-        },
-        {
-            id: "swami-raghuveeranandji",
-            titleLine: "Srimat Swami",
-            nameLine: "Raghuveerananda ji Maharaj",
-            details: "Founder President of RKV Ashrama, Hubballi. He dedicated his life to the service of the mission, contributing significantly to the spiritual and welfare activities of the Ashrama.",
-            image: raghuveeranandji
-        },
-        {
-            id: "swami-tejasanandaji",
-            titleLine: "Srimat Swami",
-            nameLine: "Tejasananda ji Maharaj",
-            details: "President of RKV Ashrama, Hubballi. He guided the Ashrama with wisdom and compassion, upholding the spiritual heritage of Sri Ramakrishna.",
-            image: tejasanandji
-        }
-    ];
-
+    const [slides, setSlides] = useState<Person[]>([]);
+    const [loading, setLoading] = useState(true);
     const [startIndex, setStartIndex] = useState(0);
     const visibleCount = 3;
+
+    useEffect(() => {
+        fetch(`${API_BASE_URL}/api/inspirations`)
+            .then(res => res.json())
+            .then(data => {
+                setSlides(data);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.error('Error fetching inspirations:', err);
+                setLoading(false);
+            });
+    }, []);
 
     const prevSlide = () => {
         if (startIndex > 0) {
@@ -54,6 +44,8 @@ const Inspiration: React.FC = () => {
             setStartIndex(startIndex + 1);
         }
     };
+
+    if (loading) return <div style={{textAlign: 'center', padding: '50px'}}>Loading Inspirations...</div>;
 
     return (
         <section id="inspiration" className="inspiration-section">
@@ -76,7 +68,7 @@ const Inspiration: React.FC = () => {
                                 onClick={() => person.id && navigate(`/biography/${person.id}`)}
                                 style={{ cursor: person.id ? 'pointer' : 'default' }}
                             >
-                                <img src={person.image} alt={person.nameLine} className="card-img" />
+                                <img src={`${API_BASE_URL}${person.image}`} alt={person.nameLine} className="card-img" />
                             </div>
                             <div className="card-info">
                                 <h3>

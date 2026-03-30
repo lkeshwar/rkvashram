@@ -1,15 +1,40 @@
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { heroData } from '../constants/Hero'; 
 import './BiographyDetail.css';
+
+interface HeroDetail {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  paragraphs: string[];
+  image: string;
+  lifeDates?: string;
+  birthPlace?: string;
+}
+
+const API_BASE_URL = 'http://localhost:8000';
 
 const BiographyDetail = () => {
   const { id } = useParams();
-  
-  const person = heroData.find((p) => p.id === id);
+  const [person, setPerson] = useState<HeroDetail | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  if (!person) {
-    return <div className="detail-container">Person not found</div>;
-  }
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/details/${id}`)
+      .then(res => res.json())
+      .then(data => {
+        setPerson(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching bio details:', err);
+        setLoading(false);
+      });
+  }, [id]);
+
+  if (loading) return <div className="detail-container">Loading...</div>;
+  if (!person) return <div className="detail-container">Person not found</div>;
 
   const hasHighlights = person.lifeDates || person.birthPlace;
 
@@ -18,7 +43,11 @@ const BiographyDetail = () => {
       <div className="detail-wrapper">
         <div className="detail-layout">
           <div className="detail-image-section">
-            <img src={person.image} alt={person.title} className="main-bio-img" />
+            <img 
+              src={`${API_BASE_URL}${person.image}`} 
+              alt={person.title} 
+              className="main-bio-img" 
+            />
             
             {hasHighlights && (
               <div className="bio-highlights">

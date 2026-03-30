@@ -1,12 +1,36 @@
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { heroData } from '../constants/Hero';
 import './Hero.css';
+
+interface HeroItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+}
+
+const API_BASE_URL = 'http://localhost:8000';
 
 const Hero = () => {
   const navigate = useNavigate();
+  const [heroes, setHeroes] = useState<HeroItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  // Only display the Holy Trio (First 3 items) in the Hero grid
-  const mainFigures = heroData.slice(0, 3);
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/heroes`)
+      .then(response => response.json())
+      .then(data => {
+        setHeroes(data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error fetching heroes:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <div className="hero-loading">Loading...</div>;
 
   return (
     <section className="hero-container">
@@ -17,10 +41,14 @@ const Hero = () => {
         </div>
       </div>
       <div className="hero-grid">
-        {mainFigures.map((item) => (
+        {heroes.map((item) => (
           <div key={item.id} className="hero-card">
             <div className="card-image-wrapper">
-              <img src={item.image} alt={item.title} className="hero-img" />
+              <img 
+                src={`${API_BASE_URL}${item.image}`} 
+                alt={item.title} 
+                className="hero-img" 
+              />
             </div>
 
             <div className="card-content">
