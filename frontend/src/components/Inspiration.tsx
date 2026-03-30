@@ -8,7 +8,8 @@ import tejasanandji from '../assets/Swami_Tejasanandji_President.png';
 
 interface Person {
     id?: string;
-    name: string;
+    titleLine: string;
+    nameLine: string;
     details: string;
     image: any;
 }
@@ -18,20 +19,23 @@ const Inspiration: React.FC = () => {
     const slides: Person[] = [
         {
             id: "swami-purushottamananda",
-            name: "Swami Purushottamananda",
-            details: "A dedicated monk who served with intense devotion and simple living, inspiring countless spiritual seekers through his guidance.",
+            titleLine: "Srimat Swami",
+            nameLine: "Purushottamananda ji Maharaj",
+            details: "Inspiration to all. A dedicated monk who served with intense devotion and simple living, inspiring countless spiritual seekers through his guidance.",
             image: purushottamananda
         },
         {
             id: "swami-raghuveeranandji",
-            name: "Swami Raghuveeranandji",
-            details: "He dedicated his life to the service of the mission, contributing significantly to the spiritual and welfare activities of the Ashrama.",
+            titleLine: "Srimat Swami",
+            nameLine: "Raghuveerananda ji Maharaj",
+            details: "Founder President of RKV Ashrama, Hubballi. He dedicated his life to the service of the mission, contributing significantly to the spiritual and welfare activities of the Ashrama.",
             image: raghuveeranandji
         },
         {
             id: "swami-tejasanandaji",
-            name: "Swami Tejasanandaji",
-            details: "Former President who guided the Ashrama with wisdom and compassion, upholding the spiritual heritage of Sri Ramakrishna.",
+            titleLine: "Srimat Swami",
+            nameLine: "Tejasananda ji Maharaj",
+            details: "President of RKV Ashrama, Hubballi. He guided the Ashrama with wisdom and compassion, upholding the spiritual heritage of Sri Ramakrishna.",
             image: tejasanandji
         }
     ];
@@ -72,10 +76,13 @@ const Inspiration: React.FC = () => {
                                 onClick={() => person.id && navigate(`/biography/${person.id}`)}
                                 style={{ cursor: person.id ? 'pointer' : 'default' }}
                             >
-                                <img src={person.image} alt={person.name} className="card-img" />
+                                <img src={person.image} alt={person.nameLine} className="card-img" />
                             </div>
                             <div className="card-info">
-                                <h3>{person.name}</h3>
+                                <h3>
+                                    <span className="title-prefix">{person.titleLine}</span>
+                                    <span className="name-main">{person.nameLine}</span>
+                                </h3>
                                 <p>{person.details}</p>
                                 {person.id && (
                                     <button

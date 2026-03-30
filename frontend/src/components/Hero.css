@@ -88,10 +88,10 @@
 
 .hero-grid {
   display: grid;
-  /* REDUCED WIDTH: changed minmax from 300px to 260px */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
-  max-width: 1000px;
+  /* INCREASED WIDTH: changed minmax from 260px to 320px */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
   /* Reduced container width to bring cards closer */
   width: 100%;
   margin: 0 auto;
@@ -106,7 +106,8 @@
   transition: all 0.4s ease;
   position: relative;
   border: 1px solid rgba(0, 0, 0, 0.05);
-  max-width: 320px;
+  max-width: 380px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -120,8 +121,8 @@
 
 .card-image-wrapper {
   width: 100%;
-  height: 180px;
-  /* Reduced from 220px to 180px */
+  height: 220px;
+  /* Increased from 180px to 220px */
   background: #fdfaf5;
   /* Subtle cream background for image loader */
   overflow: hidden;
@@ -162,13 +163,16 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 12px;
+  text-align: center;
 }
 
 .card-content h3 {
   margin: 0 0 15px 0;
   color: #1a1a1a;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .hero-desc {
@@ -176,6 +180,7 @@
   line-height: 1.7;
   font-size: 0.95rem;
   margin: 0;
+  text-align: center;
 }
 
 .learn-more-btn {

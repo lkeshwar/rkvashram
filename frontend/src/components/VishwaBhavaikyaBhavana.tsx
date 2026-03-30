@@ -229,10 +229,7 @@ const VishwaBhavaikyaBhavana = () => {
                                 { label: "Window", value: "₹ 25,000/-", weight: 20 },
                                 { label: "One Step", value: "₹ 10,000/-", weight: 15 },
                                 { label: "Parapet Running Length", value: "₹ 10,000/-", weight: 15 },
-                                { label: "Shrine (Per Sq. Ft.)", value: "₹ 10,000/-", weight: 15 },
-                                { label: "Wall (Per Sq. Ft.)", value: "₹ 5,000/-", weight: 10 },
-                                { label: "Muchiige (Per Sq. Ft.)", value: "₹ 3,500/-", weight: 8 },
-                                { label: "Sadhu Nivas (Per Sq. Ft.)", value: "₹ 3,000/-", weight: 7 }
+                                { label: "Shrine (Per Sq. Ft.)", value: "₹ 10,000/-", weight: 15 }
                             ].map((item, idx) => (
                                 <div key={idx} className="chart-row">
                                     <div className="chart-info">

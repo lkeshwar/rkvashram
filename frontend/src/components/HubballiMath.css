@@ -20,142 +20,48 @@
     font-weight: 600;
 }
 
+/* Hubballi Math Page Layout */
 .math-content {
-    max-width: 1100px;
+    max-width: 1200px; /* Standard container width */
     margin: 0 auto;
-}
-
-.math-intro {
-    background: white;
-    padding: 60px 40px;
-    border-radius: 30px;
-    margin-bottom: 60px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
-}
-
-.math-intro p {
-    font-size: 1.3rem;
-    line-height: 1.8;
-    color: #444;
-}
-
-.math-features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    margin-bottom: 80px;
-}
-
-.feature-item {
-    background: #fff;
-    padding: 40px;
-    border-radius: 24px;
-    border: 1px solid rgba(242, 101, 34, 0.1);
-    transition: all 0.3s ease;
-}
-
-.feature-item:hover {
-    transform: scale(1.05);
-    background: #fffdfa;
-    border-color: #f26522;
-}
-
-.feature-item h3 {
-    color: #f26522;
-    font-size: 1.6rem;
-    margin-bottom: 15px;
-}
-
-.daily-schedule {
-    text-align: center;
-    width: 100%;
-}
-
-.daily-schedule h2 {
-    font-size: 1.8rem;
-    margin-bottom: 25px;
-    color: #111;
-}
-
-.schedule-card {
-    background: #1a1a1a;
-    color: #eee;
-    padding: 30px;
-    border-radius: 30px;
-    max-width: 800px;
-    margin: 0 auto;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-}
-
-.schedule-row {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 20px;
-    padding: 8px 0;
-    border-bottom: 1px solid #333;
-    text-align: left;
-}
-
-.schedule-row:last-child {
-    border-bottom: none;
-}
-
-.schedule-time {
-    color: #f26522;
-    font-weight: 700;
-    font-size: 1.05rem;
-}
-
-.schedule-details {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.schedule-kn {
-    font-size: 1.05rem;
-    color: #fff;
-    line-height: 1.4;
-}
-
-.schedule-en {
-    font-size: 0.85rem;
-    color: #aaa;
-    line-height: 1.3;
-    font-style: italic;
 }
 
 /* History & Origin Section Premium Redesign */
-.math-history-origin {
-    padding: 10px 0 100px 0;
+.math-history-origin,
+.math-founder {
+    padding: 20px 0 80px 0;
 }
 
 .history-card {
     display: flex;
-    flex-direction: column;
-    gap: 30px;
+    flex-direction: column; /* Stack image above text */
+    gap: 40px;
     align-items: center;
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(15px);
     padding: 60px;
     border-radius: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(242, 101, 34, 0.1);
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
     text-align: center;
+    margin-bottom: 60px;
 }
 
 .history-image-box {
-    width: 100%;
+    flex: 1;
     display: flex;
     justify-content: center;
     position: relative;
-    margin-bottom: 20px;
+    max-width: 480px;
 }
 
-.old-ashrama-img {
+.math-founder .history-image-box {
+    max-width: 350px;
+}
+
+.old-ashrama-img,
+.founder-img {
     width: 100%;
-    max-width: 480px;
     border-radius: 24px;
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
     animation: meditativeFloatMath 8s ease-in-out infinite;
@@ -163,9 +69,10 @@
     transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.history-card:hover .old-ashrama-img {
+.history-card:hover .old-ashrama-img,
+.history-card:hover .founder-img {
     transform: scale(1.03) translateY(-5px);
-    box-shadow: 0 40px 100px rgba(242, 101, 34, 0.35);
+    box-shadow: 0 30px 70px rgba(242, 101, 34, 0.25);
 }
 
 @keyframes meditativeFloatMath {
@@ -177,38 +84,38 @@
 .img-tag {
     position: absolute;
     bottom: -10px;
-    padding: 12px 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
     background: linear-gradient(135deg, #f26522, #b54c1a);
     color: white;
-    border-radius: 15px;
+    border-radius: 12px;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    box-shadow: 0 10px 30px rgba(242, 101, 34, 0.4);
+    box-shadow: 0 10px 25px rgba(242, 101, 34, 0.4);
     z-index: 10;
 }
 
 .history-text-box {
-    width: 100%;
-    max-width: 900px;
+    flex: 1.2;
 }
 
 .history-text-box h2 {
-    font-size: 3rem;
+    font-size: 2.5rem;
     color: #1a1a1a;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     font-weight: 800;
     font-family: 'Playfair Display', serif;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
 }
 
 .history-text-box p {
-    font-size: 1.2rem;
-    line-height: 1.9;
-    color: #444;
-    margin-bottom: 25px;
-    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 20px;
 }
 
 .history-text-box strong {
@@ -216,30 +123,179 @@
     font-weight: 700;
 }
 
-.history-text-box em {
+/* Clean Standard Schedule Styling */
+.daily-schedule {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.daily-schedule h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #111;
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+}
+
+.schedule-card {
+    background: white;
+    color: #333;
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 30px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.schedule-row:last-child {
+    border-bottom: none;
+}
+
+.schedule-time {
     color: #f26522;
-    font-style: italic;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+
+.schedule-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.schedule-kn {
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.schedule-en {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.4;
     font-weight: 500;
 }
 
-@media (max-width: 1024px) {
-    .history-card {
-        padding: 40px;
-        gap: 50px;
+@media (max-width: 900px) {
+    .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
     }
-    .history-text-box h2 { font-size: 2.5rem; }
+
+    .schedule-time {
+        justify-content: center;
+        font-size: 1rem;
+    }
+}
+
+.math-founder .history-text-box {
+    text-align: center;
+}
+
+.math-founder .history-text-box h2 {
+    margin-bottom: 10px;
+}
+
+.math-founder .history-text-box h3 {
+    font-size: 1.4rem;
+    color: #f26522;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.trust-info {
+    font-style: italic;
+    background: rgba(242, 101, 34, 0.03);
+    padding: 25px;
+    border-radius: 20px;
+    border-left: 4px solid #f26522;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.bio-section {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.bio-section h4 {
+    color: #111;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.bio-section p {
+    text-align: center;
+}
+
+.bio-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.bio-section li {
+    padding: 10px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #555;
+    font-weight: 500;
+}
+
+.bio-section li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #f26522;
+}
+
+.legacy {
+    background: #111;
+    color: #eee;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.legacy p {
+    color: #eee;
+    margin: 0;
+    font-size: 1.05rem;
+    text-align: center;
 }
 
 @media (max-width: 900px) {
-    .history-card {
+    .math-history-origin,
+    .math-founder .history-card {
         flex-direction: column;
         text-align: center;
         padding: 40px 20px;
     }
     
-    .img-tag {
-        right: 50%;
-        transform: translateX(50%);
-        bottom: -5px;
+    .history-text-box {
+        text-align: center;
+    }
+    
+    .trust-info {
+        text-align: center;
+    }
+
+    .bio-section p {
+        text-align: center;
     }
 }

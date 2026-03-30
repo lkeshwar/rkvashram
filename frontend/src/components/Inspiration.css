@@ -32,8 +32,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-    max-width: 1300px;
+    gap: 55px; /* More breathing room for wider layout */
+    max-width: 1800px; /* Vastly wider layout */
     margin: 0 auto;
     position: relative;
 }
@@ -41,7 +41,7 @@
 .inspiration-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 50px;
     flex: 1;
     transition: all 0.5s ease;
 }
@@ -63,9 +63,9 @@
 }
 
 .card-image-wrapper {
-    width: 130px;
-    height: 130px;
-    margin: 30px auto 0 auto;
+    width: 200px;
+    height: 200px;
+    margin: 50px auto 10px auto;
     border-radius: 50%;
     overflow: hidden;
     border: 5px solid #f26522;
@@ -123,7 +123,7 @@
 }
 
 .card-info {
-    padding: 25px 30px 40px;
+    padding: 25px 20px 40px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -131,11 +131,29 @@
 }
 
 .card-info h3 {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: #1a1a1a;
-    margin-bottom: 15px;
-    font-weight: 700;
+    margin-bottom: 20px;
+    font-weight: 800;
     position: relative;
+    line-height: 1.4;
+    min-height: 4.5rem;
+    display: flex;
+    flex-direction: column; /* Force spans to stack */
+    align-items: center;
+    justify-content: center;
+}
+
+.title-prefix {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f26522; /* Highlighting the title part */
+    margin-bottom: 4px;
+}
+
+.name-main {
+    display: block;
 }
 
 .card-info p {
