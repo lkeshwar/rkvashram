@@ -10,7 +10,17 @@ import sundayClassesImg from '../assets/sunday_class.png';
 import vedhaAdhyayanaImg from '../assets/vedha_adhyana.png';
 import studentOrientationImg from '../assets/studen_orientation_class.png';
 import dailyMorningYogaImg from '../assets/daily_morning_yoga.png';
-// import musicClassImg from '../assets/music_class.png';
+
+// Section 2 Images
+import dyanaClassImg from '../assets/dyana_class.png';
+import meditationClassImg from '../assets/meditation_class.png';
+import devotionalBhajanImg from '../assets/devotional_bhajan.png';
+import devotionalSingingImg from '../assets/devotional_singing.png';
+import yogasana1Img from '../assets/yogasana_class1.png';
+import yogasana2Img from '../assets/yogasana_class2.png';
+import yogasana3Img from '../assets/yogasana_class3.png';
+import personality1Img from '../assets/personality_development_class.png';
+import personality2Img from '../assets/personality_development_class2.png';
 
 
 const SpiritualDiscourse: React.FC = () => {
@@ -35,11 +45,14 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper">
-                            <img src={sundayClassesImg} alt="Sunday Classes" className="sd-img" />
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card single">
+                                <img src={sundayClassesImg} alt="Sunday Classes" />
+                                <div className="sd-img-caption">Sunday Sessions</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaChalkboardTeacher className="sd-icon" />
                                 <h3>Sunday Classes</h3>
@@ -50,11 +63,14 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper">
-                            <img src={vedhaAdhyayanaImg} alt="Vedha Adhyayana" className="sd-img" />
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card single">
+                                <img src={vedhaAdhyayanaImg} alt="Vedha Adhyayana" />
+                                <div className="sd-img-caption">Ancient Wisdom</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaBookOpen className="sd-icon" />
                                 <h3>Vedha Adhyayana</h3>
@@ -65,11 +81,14 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper">
-                            <img src={studentOrientationImg} alt="Student Orientation Programs" className="sd-img" />
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card single">
+                                <img src={studentOrientationImg} alt="Student Orientation Programs" />
+                                <div className="sd-img-caption">Orientation Session</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaCompass className="sd-icon" />
                                 <h3>Student Orientation Programs</h3>
@@ -80,11 +99,14 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper">
-                            <img src={dailyMorningYogaImg} alt="Daily Morning Yoga Classes" className="sd-img" />
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card single">
+                                <img src={dailyMorningYogaImg} alt="Daily Morning Yoga Classes" />
+                                <div className="sd-img-caption">Inner Peace</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaPeace className="sd-icon" />
                                 <h3>Daily Morning Yoga Classes</h3>
@@ -110,11 +132,18 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper placeholder">
-                            <p>Image: Meditation</p>
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card">
+                                <img src={dyanaClassImg} alt="Meditation Class" />
+                                <div className="sd-img-caption">Dhyana Session</div>
+                            </div>
+                            <div className="sd-image-card">
+                                <img src={meditationClassImg} alt="Meditation Focus" />
+                                <div className="sd-img-caption">Deep Focus</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaPrayingHands className="sd-icon" />
                                 <h3>Meditation</h3>
@@ -125,11 +154,18 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper placeholder">
-                            <p>Image: Devotional Singing</p>
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card">
+                                <img src={devotionalBhajanImg} alt="Bhajan Session" />
+                                <div className="sd-img-caption">Collective Bhajan</div>
+                            </div>
+                            <div className="sd-image-card">
+                                <img src={devotionalSingingImg} alt="Heartfelt Devotion" />
+                                <div className="sd-img-caption">Sacred Songs</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaMusic className="sd-icon" />
                                 <h3>Devotional Singing</h3>
@@ -140,11 +176,19 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper placeholder">
-                            <p>Image: Yogasana</p>
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card">
+                                <img src={yogasana1Img} alt="Yoga Class 1" />
+                            </div>
+                            <div className="sd-image-card">
+                                <img src={yogasana2Img} alt="Yoga Class 2" />
+                            </div>
+                            <div className="sd-image-card">
+                                <img src={yogasana3Img} alt="Yoga Class 3" />
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaOm className="sd-icon" />
                                 <h3>Yogasana</h3>
@@ -155,11 +199,18 @@ const SpiritualDiscourse: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="sd-sub-item">
-                        <div className="sd-image-wrapper placeholder">
-                            <p>Image: Personality Development Classes</p>
+                    <div className="sd-standard-item">
+                        <div className="sd-images-row">
+                            <div className="sd-image-card">
+                                <img src={personality1Img} alt="Leadership Session" />
+                                <div className="sd-img-caption">Character Building</div>
+                            </div>
+                            <div className="sd-image-card">
+                                <img src={personality2Img} alt="Confidence Class" />
+                                <div className="sd-img-caption">Interactive Session</div>
+                            </div>
                         </div>
-                        <div className="sd-text">
+                        <div className="sd-text-block">
                             <div className="sd-title-row">
                                 <FaUserNinja className="sd-icon" />
                                 <h3>Personality Development Classes</h3>

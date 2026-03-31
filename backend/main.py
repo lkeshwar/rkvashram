@@ -1,11 +1,22 @@
-from fastapi import FastAPI, HTTPException
+import os
+import razorpay
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import List, Optional
-import os
 
 app = FastAPI(title="RKV Ashrama API")
+
+# Razorpay Configuration (Use environment variables for production)
+RAZORPAY_KEY_ID = "rzp_test_YourKeyIdHere"  # Replace with actual Key ID
+RAZORPAY_KEY_SECRET = "YourKeySecretHere"   # Replace with actual Key Secret
+
+try:
+    client = razorpay.Client(auth=(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET))
+except Exception as e:
+    print(f"Razorpay Client Error: {e}")
+    client = None
 
 # Enable CORS for frontend development
 app.add_middleware(
@@ -15,6 +26,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+class DonationRequest(BaseModel):
+    amount: int  # Amount in INR (not paisa, we convert it)
+    currency: str = "INR"
+
+class PaymentVerification(BaseModel):
+    razorpay_order_id: str
+    razorpay_payment_id: str
+    razorpay_signature: str
 
 # In-memory data for now (mirroring Hero.ts and HeroDetails.ts)
 HERO_DETAILS = {
@@ -139,6 +159,42 @@ def get_hero_detail(hero_id: str):
     # Merge basic info with details
     basic_info = next((h for h in HEROES + INSPIRATIONS if h["id"] == hero_id), {})
     return {**basic_info, **HERO_DETAILS[hero_id]}
+
+# --- DONATION ENDPOINTS ---
+
+@app.post("/api/donate/create-order")
+async def create_order(request: DonationRequest):
+    if not client:
+        raise HTTPException(status_code=500, detail="Razorpay is not configured")
+    
+    try:
+        # Create an order in Razorpay (amount must be in paisa)
+        data = {
+            "amount": request.amount * 100, 
+            "currency": request.currency,
+            "payment_capture": 1 # Auto capture payment
+        }
+        order = client.order.create(data=data)
+        return order
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/donate/verify-payment")
+async def verify_payment(verification: PaymentVerification):
+    if not client:
+        raise HTTPException(status_code=500, detail="Razorpay is not configured")
+        
+    try:
+        # Verify the signature
+        params_dict = {
+            'razorpay_order_id': verification.razorpay_order_id,
+            'razorpay_payment_id': verification.razorpay_payment_id,
+            'razorpay_signature': verification.razorpay_signature
+        }
+        client.utility.verify_payment_signature(params_dict)
+        return {"status": "success", "message": "Payment verified successfully"}
+    except Exception:
+        raise HTTPException(status_code=400, detail="Signature verification failed")
 
 if __name__ == "__main__":
     import uvicorn

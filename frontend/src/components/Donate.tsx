@@ -6,6 +6,86 @@ import './Donate.css';
 const Donate = () => {
     const navigate = useNavigate();
     const [selection, setSelection] = useState<null | 'national' | 'foreign'>(null);
+    const [amount, setAmount] = useState<number>(500);
+    const [loading, setLoading] = useState(false);
+
+    const loadRazorpayScript = () => {
+        return new Promise((resolve) => {
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.onload = () => resolve(true);
+            script.onerror = () => resolve(false);
+            document.body.appendChild(script);
+        });
+    };
+
+    const handleRazorpayPayment = async () => {
+        setLoading(true);
+        const res = await loadRazorpayScript();
+
+        if (!res) {
+            alert('Razorpay SDK failed to load. Are you online?');
+            setLoading(false);
+            return;
+        }
+
+        // 1. Create order on backend
+        try {
+            const response = await fetch('http://localhost:8000/api/donate/create-order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amount })
+            });
+
+            const order = await response.json();
+
+            if (!response.ok) throw new Error(order.detail || 'Failed to create order');
+
+            // 2. Initialize Razorpay options
+            const options = {
+                key: 'rzp_test_YourKeyIdHere', // MUST match RAZORPAY_KEY_ID in backend
+                amount: order.amount,
+                currency: order.currency,
+                name: 'RKV Ashrama Hubballi',
+                description: 'General Donation',
+                image: '/logo.png',
+                order_id: order.id,
+                handler: async (response: any) => {
+                    const verifyRes = await fetch('http://localhost:8000/api/donate/verify-payment', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_signature: response.razorpay_signature
+                        })
+                    });
+
+                    const verifyData = await verifyRes.json();
+                    if (verifyData.status === 'success') {
+                        alert('Donation Successful! Thank you for your support.');
+                    } else {
+                        alert('Payment verification failed. Please contact us.');
+                    }
+                },
+                prefill: {
+                    name: '',
+                    email: '',
+                    contact: ''
+                },
+                theme: {
+                    color: '#f26522'
+                }
+            };
+
+            const paymentObject = new (window as any).Razorpay(options);
+            paymentObject.open();
+        } catch (error: any) {
+            alert(error.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="donate-page-container fade-in">
@@ -56,16 +136,40 @@ const Donate = () => {
                                     </div>
                                     <div className="donation-method-card glass-card">
                                         <div className="method-header">
-                                            <FaQrcode /> <h3>Online & UPI</h3>
+                                            <FaQrcode /> <h3>Online Donation</h3>
                                         </div>
-                                        <div className="qr-container-premium">
-                                            <div className="placeholder-qr">QR CODE</div>
-                                            <p className="upi-id-bold">ashrama@canara</p>
-                                            <p className="upi-hint-text">GPay, PhonePe, Paytm accepted</p>
+                                        
+                                        <div className="amount-selection">
+                                            <p>Select Amount (INR):</p>
+                                            <div className="amount-chips">
+                                                {[500, 1000, 5000, 10000].map(val => (
+                                                    <button 
+                                                        key={val} 
+                                                        className={`chip ${amount === val ? 'active' : ''}`}
+                                                        onClick={() => setAmount(val)}
+                                                    >
+                                                        ₹{val}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                            <input 
+                                                type="number" 
+                                                className="custom-amount-input"
+                                                placeholder="Custom Amount"
+                                                value={amount}
+                                                onChange={(e) => setAmount(Number(e.target.value))}
+                                            />
                                         </div>
+
                                         <div className="online-payment-option razorpay-option">
-                                            <button className="payment-gateway-btn razorpay-btn">Pay via Razorpay</button>
-                                            <p className="gateway-support">NetBanking, Cards, Wallets</p>
+                                            <button 
+                                                className="payment-gateway-btn razorpay-btn"
+                                                onClick={handleRazorpayPayment}
+                                                disabled={loading || amount < 1}
+                                            >
+                                                {loading ? 'Processing...' : `Donate ₹${amount} via Razorpay`}
+                                            </button>
+                                            <p className="gateway-support">UPI, NetBanking, Cards, Wallets</p>
                                         </div>
                                     </div>
                                 </>
