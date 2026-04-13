@@ -13,7 +13,7 @@ interface HeroDetail {
   birthPlace?: string;
 }
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = ' https://feracious-lila-marshiest.ngrok-free.dev';
 
 const BiographyDetail = () => {
   const { id } = useParams();

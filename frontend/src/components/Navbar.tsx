@@ -100,10 +100,10 @@ const Navbar = () => {
               onClick={() => handleDropdownClick('activities')}>
               Activities <span className="arrow">▾</span>
               <ul className={`dropdown-menu ${activeDropdown === 'activities' ? 'show' : ''}`}>
-                <li onClick={(e) => { e.stopPropagation(); navigate('/spiritual-discourse'); setActiveDropdown(null); setIsMenuOpen(false); }}>Spiritual Discourse</li>
-                <li onClick={(e) => { e.stopPropagation(); navigate('/education'); setActiveDropdown(null); setIsMenuOpen(false); }}>Education</li>
-                <li onClick={(e) => { e.stopPropagation(); navigate('/human-excellence'); setActiveDropdown(null); setIsMenuOpen(false); }}>Human excellence</li>
-                <li onClick={(e) => { e.stopPropagation(); navigate('/rural-development'); setActiveDropdown(null); setIsMenuOpen(false); }}>Rural and agricultural development</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/viveka-kirana'); setActiveDropdown(null); setIsMenuOpen(false); }}>Viveka Kirana</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/vivekananda-makkala-koota'); setActiveDropdown(null); setIsMenuOpen(false); }}>Vivekananda Makkala Koota</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/yuva-parishad'); setActiveDropdown(null); setIsMenuOpen(false); }}>Yuva Parishad</li>
+                <li onClick={(e) => { e.stopPropagation(); navigate('/cultural-orientation-social-development'); setActiveDropdown(null); setIsMenuOpen(false); }}>Cultural Orientation and Social Development</li>
               </ul>
             </li>
 

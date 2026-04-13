@@ -7,14 +7,15 @@ import ImpactReflections from './components/ImpactReflections';
 import Inspiration from './components/Inspiration';
 import BiographyDetail from './components/BiographyDetail';
 import Events from './components/Events';
+import EventDetail from './components/EventDetail';
 import VishwaBhavaikyaBhavana from './components/VishwaBhavaikyaBhavana';
 import Donate from './components/Donate';
 import RamakrishnaOrder from './components/RamakrishnaOrder';
 import HubballiMath from './components/HubballiMath';
-import SpiritualDiscourse from './components/SpiritualDiscourse';
-import Education from './components/Education';
-import HumanExcellence from './components/HumanExcellence';
-import RuralDevelopment from './components/RuralDevelopment';
+import VivekaKirana from './components/VivekaKirana';
+import VivekanandaMakkalaKoota from './components/VivekanandaMakkalaKoota';
+import YuvaParishad from './components/YuvaParishad';
+import CulturalOrientationSocialDevelopment from './components/CulturalOrientationSocialDevelopment';
 import Goshala from './components/Goshala';
 import Contact from './components/Contact';
 
@@ -45,12 +46,13 @@ function App() {
             <Route path="/donate" element={<Donate />} />
             <Route path="/ramakrishna-order" element={<RamakrishnaOrder />} />
             <Route path="/hubballi-math" element={<HubballiMath />} />
-            <Route path="/spiritual-discourse" element={<SpiritualDiscourse />} />
-            <Route path="/education" element={<Education />} />
-            <Route path="/human-excellence" element={<HumanExcellence />} />
-            <Route path="/rural-development" element={<RuralDevelopment />} />
+            <Route path="/viveka-kirana" element={<VivekaKirana />} />
+            <Route path="/vivekananda-makkala-koota" element={<VivekanandaMakkalaKoota />} />
+            <Route path="/yuva-parishad" element={<YuvaParishad />} />
+            <Route path="/cultural-orientation-social-development" element={<CulturalOrientationSocialDevelopment />} />
             <Route path="/goshala" element={<Goshala />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/events/:id" element={<EventDetail />} />
           </Routes>
         </main>
 

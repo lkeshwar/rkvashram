@@ -1,69 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FaClock, FaMapMarkerAlt, FaCalendarAlt, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 import './Events.css';
 
-const Events: React.FC = () => {
-  const eventData = [
-    {
-      id: 4,
-      title: "Residential Summer Camp",
-      date: "April 05 - 16, 2026",
-      day: "05",
-      month: "APR",
-      time: "9 AM to 12 PM (Last Date Apr 3)",
-      location: "Panchavati Kshetra, Tadas",
-      description: "A 12-day residential camp for boys (9-15 years) featuring Yoga, Education, Arts, and Personality Development.",
-      image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80"
-    },
-    {
-      id: 1,
-      title: "Guru Purnima Celebration",
-      date: "July 10, 2026",
-      day: "10",
-      month: "JUL",
-      time: "8:00 AM - 12:00 PM",
-      location: "Universal Temple",
-      description: "Special Puja, Bhajans, and Discourse on the significance of the Guru at the Universal Temple.",
-      image: "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=800&q=80"
-    },
-    {
-      id: 2,
-      title: "Youth Convention",
-      date: "August 15, 2026",
-      day: "15",
-      month: "AUG",
-      time: "10:00 AM - 4:00 PM",
-      location: "Vishwa Bhavaikya Bhavana",
-      description: "A day dedicated to empowering youth through the teachings of Swami Vivekananda.",
-      image: "https://images.unsplash.com/photo-1523240715632-d984bb4b970e?w=800&q=80"
-    },
-    {
-      id: 3,
-      title: "Spiritual Retreat (Sadhana Shivira)",
-      date: "September 05, 2026",
-      day: "05",
-      month: "SEP",
-      time: "6:00 AM - 6:00 PM",
-      location: "Ashrama Premises",
-      description: "Guided meditation, scriptural classes, and silent contemplation in a serene atmosphere.",
-      image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=80"
-    }
-  ];
+const API_BASE_URL = 'http://localhost:8000';
 
+interface Event {
+  id: string;
+  title: string;
+  date: string;
+  day: string;
+  month: string;
+  time: string;
+  location: string;
+  description: string;
+  image: string;
+}
+
+const Events: React.FC = () => {
+  const navigate = useNavigate();
+  const [eventData, setEventData] = useState<Event[]>([]);
   const [startIndex, setStartIndex] = useState(0);
   const visibleCount = 3;
 
-  const prevSlide = () => {
-    if (startIndex > 0) {
-      setStartIndex(startIndex - 1);
-    }
-  };
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/events`)
+      .then(res => res.json())
+      .then(data => setEventData(data))
+      .catch(err => console.error('Error fetching events:', err));
+  }, []);
 
-  const nextSlide = () => {
-    if (startIndex + visibleCount < eventData.length) {
-      setStartIndex(startIndex + 1);
-    }
-  };
+  const prevSlide = () => { if (startIndex > 0) setStartIndex(startIndex - 1); };
+  const nextSlide = () => { if (startIndex + visibleCount < eventData.length) setStartIndex(startIndex + 1); };
 
   return (
     <section className="events-section-v2 aura-bg">
@@ -116,7 +84,7 @@ const Events: React.FC = () => {
                   </div>
                   <p className="event-snippet">{event.description}</p>
                   <div className="event-footer-v2">
-                    <button className="details-btn">View Details</button>
+                    <button className="details-btn" onClick={() => navigate(`/events/${event.id}`)}>View Details</button>
                   </div>
                 </div>
               </div>
@@ -139,4 +107,4 @@ const Events: React.FC = () => {
 };
 
 export default Events;
-
+
