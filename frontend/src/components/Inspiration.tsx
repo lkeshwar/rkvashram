@@ -1,51 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { INSPIRATIONS } from '../data/heroes';
 import './Inspiration.css';
-
-interface Person {
-    id?: string;
-    titleLine: string;
-    nameLine: string;
-    details: string;
-    image: string;
-}
-
-const API_BASE_URL = 'http://localhost:8000';
 
 const Inspiration: React.FC = () => {
     const navigate = useNavigate();
-    const [slides, setSlides] = useState<Person[]>([]);
-    const [loading, setLoading] = useState(true);
     const [startIndex, setStartIndex] = useState(0);
     const visibleCount = 3;
 
-    useEffect(() => {
-        fetch(`${API_BASE_URL}/api/inspirations`)
-            .then(res => res.json())
-            .then(data => {
-                setSlides(data);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error('Error fetching inspirations:', err);
-                setLoading(false);
-            });
-    }, []);
-
-    const prevSlide = () => {
-        if (startIndex > 0) {
-            setStartIndex(startIndex - 1);
-        }
-    };
-
-    const nextSlide = () => {
-        if (startIndex + visibleCount < slides.length) {
-            setStartIndex(startIndex + 1);
-        }
-    };
-
-    if (loading) return <div style={{textAlign: 'center', padding: '50px'}}>Loading Inspirations...</div>;
+    const prevSlide = () => { if (startIndex > 0) setStartIndex(startIndex - 1); };
+    const nextSlide = () => { if (startIndex + visibleCount < INSPIRATIONS.length) setStartIndex(startIndex + 1); };
 
     return (
         <section id="inspiration" className="inspiration-section">
@@ -61,14 +26,14 @@ const Inspiration: React.FC = () => {
                 </button>
 
                 <div className="inspiration-grid">
-                    {slides.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
+                    {INSPIRATIONS.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
                         <div key={idx} className="inspiration-card-modern">
                             <div
                                 className="card-image-wrapper"
                                 onClick={() => person.id && navigate(`/biography/${person.id}`)}
                                 style={{ cursor: person.id ? 'pointer' : 'default' }}
                             >
-                                <img src={`${API_BASE_URL}${person.image}`} alt={person.nameLine} className="card-img" />
+                                <img src={person.image} alt={person.nameLine} className="card-img" />
                             </div>
                             <div className="card-info">
                                 <h3>
@@ -77,10 +42,7 @@ const Inspiration: React.FC = () => {
                                 </h3>
                                 <p>{person.details}</p>
                                 {person.id && (
-                                    <button
-                                        className="learn-more-btn"
-                                        onClick={() => navigate(`/biography/${person.id}`)}
-                                    >
+                                    <button className="learn-more-btn" onClick={() => navigate(`/biography/${person.id}`)}>
                                         Learn More
                                     </button>
                                 )}
@@ -90,9 +52,9 @@ const Inspiration: React.FC = () => {
                 </div>
 
                 <button
-                    className={`slider-arrow next ${startIndex + visibleCount >= slides.length ? 'disabled' : ''}`}
+                    className={`slider-arrow next ${startIndex + visibleCount >= INSPIRATIONS.length ? 'disabled' : ''}`}
                     onClick={nextSlide}
-                    disabled={startIndex + visibleCount >= slides.length}
+                    disabled={startIndex + visibleCount >= INSPIRATIONS.length}
                 >
                     <FaArrowRight />
                 </button>

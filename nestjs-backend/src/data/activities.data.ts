@@ -1,0 +1,143 @@
+export const VIVEKA_KIRANA = [
+  {
+    id: 'rural-children-education', number: '01',
+    title: 'Rural Children Education Development',
+    quote: 'Education is the manifestation of the perfection which is already in man.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Bridging Educational Gaps',
+    description: 'Under the Viveka Kirana banner, special efforts were made to support the educational development of rural children. Volunteers conducted regular classes focusing on basic literacy, numeracy, and general awareness.',
+    images: ['/static/images/rural_development_image1.png', '/static/images/rural_development_image2.png'],
+  },
+  {
+    id: 'personality-development', number: '02',
+    title: 'Personality Development Programs',
+    quote: 'All power is within you; you can do anything and everything.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Confidence & Leadership',
+    description: 'Personality development sessions were organized to nurture self-confidence and positive thinking among students. Activities included group discussions, storytelling, and value-based lessons.',
+    images: ['/static/images/personality_development_program_image1.png', '/static/images/personality_development_program_image2.png'],
+  },
+  {
+    id: 'social-responsibilities-awareness', number: '03',
+    title: 'Social Responsibilities Awareness',
+    quote: 'They alone live, who live for others.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Civic Consciousness',
+    description: 'Programs were conducted to instill a sense of social responsibility among students. Discussions highlighted the importance of cleanliness, respect for elders, and helping the needy.',
+    images: ['/static/images/social_awarness_image1.png', '/static/images/social_awarness_image2.png', '/static/images/social_awarness_image3.png'],
+  },
+  {
+    id: 'exam-fear-removal', number: '04',
+    title: 'Exam Fear Removal Sessions',
+    quote: 'Arise, awake, and stop not till the goal is reached.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Mental Calmness',
+    description: 'Special sessions were arranged to help students overcome examination anxiety. Experts guided them on effective study techniques and time management.',
+    images: ['/static/images/exam_fear_session_image1.png', '/static/images/exam_fear_session_image2.png'],
+  },
+  {
+    id: 'vivekananda-study-centers', number: '05',
+    title: 'Vivekananda Study Centers',
+    quote: 'Take up one idea. Make that one idea your life.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Moral & Intellectual Development',
+    description: 'Vivekananda Study Centers were conducted regularly to introduce students to the teachings of Swami Vivekananda. Reading sessions, discussions, and value-based activities were organized.',
+    images: ['/static/images/vivekananda_study_class_image1.png', '/static/images/vivekananda_study_class_image2.png', '/static/images/vivekananda_study_class_image3.png'],
+  },
+];
+
+export const VIVEKANANDA_MAKKALA_KOOTA = [
+  {
+    id: 'learning-by-playing', number: '01',
+    title: 'Learning by Playing',
+    quote: 'The education which does not help the common mass of people to equip themselves for the struggle of life is it worth the name?',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Joyful Education',
+    description: 'Learning by playing activities were organized to make education joyful and engaging. Educational games were used to teach concepts in a simple way.',
+    images: ['/static/images/learningPlaying_image1.png', '/static/images/learningPlaying_image2.png'],
+  },
+  {
+    id: 'skit-performance', number: '02',
+    title: 'Skit Performance on Historical Events',
+    quote: 'The greatest sin is to think yourself weak.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Cultural Awareness',
+    description: 'Students presented skits based on important historical events. These performances helped them understand history in an interesting manner.',
+    images: ['/static/images/skit_image1.png', '/static/images/skit_image2.png'],
+  },
+  {
+    id: 'painting-activities', number: '03',
+    title: 'Painting Activities',
+    quote: 'In a conflict between the heart and the brain, follow your heart.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Creative Expression',
+    description: 'Painting sessions were conducted to encourage artistic expression among children. Various themes such as nature, culture, and national values were introduced.',
+    images: ['/static/images/painting_image1.png', '/static/images/painting_image2.png'],
+  },
+  {
+    id: 'summer-camp', number: '04',
+    title: 'Summer Camp',
+    quote: 'Arise, awake, and stop not till the goal is reached.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Enriching Vacation Experience',
+    description: 'A vibrant summer camp was organized during the vacation period. The camp included games, value education, yoga, and creative activities.',
+    images: ['/static/images/summar_camp_image1.png', '/static/images/summar_camp_image2.png', '/static/images/summar_camp_image3.png'],
+  },
+  {
+    id: 'special-skill-development', number: '05',
+    title: 'Special Skill Development for Students',
+    quote: 'All power is within you; you can do anything and everything.',
+    quoteAuthor: 'Swami Vivekananda',
+    subtitle: 'Overall Personality Growth',
+    description: 'Special skill development programs were conducted to identify and nurture talents. Activities included public speaking, drawing, and basic life skills.',
+    images: ['/static/images/special_skill_image1.png', '/static/images/special_skill_image2.png', '/static/images/special_skill_image3.png'],
+  },
+];
+
+export const YUVA_PARISHAD = [
+  {
+    id: 'moral-responsibility',
+    title: 'Moral Responsibility Sessions for Professionals',
+    subtitle: 'Moral Responsibility Sessions',
+    description: 'Special sessions were conducted to emphasize the ethical and moral responsibilities of professionals in society.',
+    images: ['/static/images/moral_responcility_image1.png', '/static/images/moral_responcility_image2.png', '/static/images/moral_responcility_image3.png'],
+  },
+  {
+    id: 'nation-building',
+    title: 'Nation Building Sessions for Professionals',
+    subtitle: 'Nation Building Sessions',
+    description: 'These sessions focused on the role of professionals in national development and social progress.',
+    images: ['/static/images/nation_building_image1.png', '/static/images/nation_building_image2.png', '/static/images/nation_building_image3.png'],
+  },
+  {
+    id: 'healthy-lifestyle',
+    title: 'Healthy Lifestyle for Professionals',
+    subtitle: 'Healthy Lifestyle Sessions',
+    description: 'Programs were organized to promote physical and mental well-being among professionals.',
+    images: ['/static/images/health_session_image1.png', '/static/images/health_session_image2.png'],
+  },
+];
+
+export const CULTURAL_ORIENTATION = [
+  {
+    id: 'cultural-values-social-harmony',
+    title: 'Programs for Cultural Values and Social Harmony',
+    subtitle: 'Cultural Values & Social Harmony',
+    description: 'Under this initiative, the Ashram celebrates almost all national and Hindu festivals with devotion and enthusiasm.',
+    images: ['/static/images/cultural_values_social_hormony_image1.png', '/static/images/cultural_values_social_hormony_image2.png', '/static/images/cultural_values_social_hormony_image3.png'],
+  },
+  {
+    id: 'monthly-devotee-satsang',
+    title: 'Monthly Devotee Satsang',
+    subtitle: 'Monthly Devotee Satsang',
+    description: 'Monthly satsang programs are conducted at the homes of devotees, with the venue changing each month.',
+    images: ['/static/images/devote_sastang_image1.png', '/static/images/devote_satsang_image2.png'],
+  },
+  {
+    id: 'daily-spiritual-classes',
+    title: 'Daily Spiritual Classes and Chanting',
+    subtitle: 'Daily Spiritual Classes',
+    description: 'Daily classes are conducted on Parayana Granth lessons to deepen spiritual understanding among participants.',
+    images: ['/static/images/spiritual_class_image1.png', '/static/images/spiritual_class_image2.png'],
+  },
+];

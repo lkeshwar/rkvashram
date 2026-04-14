@@ -1,37 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { FaClock, FaMapMarkerAlt, FaCalendarAlt, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import { EVENTS } from '../data/events';
 import './Events.css';
-
-const API_BASE_URL = 'http://localhost:8000';
-
-interface Event {
-  id: string;
-  title: string;
-  date: string;
-  day: string;
-  month: string;
-  time: string;
-  location: string;
-  description: string;
-  image: string;
-}
 
 const Events: React.FC = () => {
   const navigate = useNavigate();
-  const [eventData, setEventData] = useState<Event[]>([]);
   const [startIndex, setStartIndex] = useState(0);
   const visibleCount = 3;
 
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/api/events`)
-      .then(res => res.json())
-      .then(data => setEventData(data))
-      .catch(err => console.error('Error fetching events:', err));
-  }, []);
-
   const prevSlide = () => { if (startIndex > 0) setStartIndex(startIndex - 1); };
-  const nextSlide = () => { if (startIndex + visibleCount < eventData.length) setStartIndex(startIndex + 1); };
+  const nextSlide = () => { if (startIndex + visibleCount < EVENTS.length) setStartIndex(startIndex + 1); };
 
   return (
     <section className="events-section-v2 aura-bg">
@@ -42,18 +21,14 @@ const Events: React.FC = () => {
         </div>
 
         <div className="events-slider-wrapper-v2">
-          {eventData.length > visibleCount && (
-            <button 
-              className={`slider-nav prev ${startIndex === 0 ? 'disabled' : ''}`}
-              onClick={prevSlide}
-              disabled={startIndex === 0}
-            >
+          {EVENTS.length > visibleCount && (
+            <button className={`slider-nav prev ${startIndex === 0 ? 'disabled' : ''}`} onClick={prevSlide} disabled={startIndex === 0}>
               <FaArrowLeft />
             </button>
           )}
 
           <div className="events-grid-v2">
-            {eventData.slice(startIndex, startIndex + visibleCount).map((event) => (
+            {EVENTS.slice(startIndex, startIndex + visibleCount).map((event) => (
               <div className="event-card-v2" key={event.id}>
                 <div className="event-image-box">
                   <img src={event.image} alt={event.title} className="event-photo" />
@@ -65,22 +40,12 @@ const Events: React.FC = () => {
                     <button className="register-now-btn">RSVP Now</button>
                   </div>
                 </div>
-
                 <div className="event-content-v2">
                   <h3 className="event-title-v2">{event.title}</h3>
                   <div className="event-meta-v2">
-                    <div className="meta-item">
-                      <FaCalendarAlt className="meta-icon" />
-                      <span>{event.date}</span>
-                    </div>
-                    <div className="meta-item">
-                      <FaClock className="meta-icon" />
-                      <span>{event.time}</span>
-                    </div>
-                    <div className="meta-item">
-                      <FaMapMarkerAlt className="meta-icon" />
-                      <span>{event.location}</span>
-                    </div>
+                    <div className="meta-item"><FaCalendarAlt className="meta-icon" /><span>{event.date}</span></div>
+                    <div className="meta-item"><FaClock className="meta-icon" /><span>{event.time}</span></div>
+                    <div className="meta-item"><FaMapMarkerAlt className="meta-icon" /><span>{event.location}</span></div>
                   </div>
                   <p className="event-snippet">{event.description}</p>
                   <div className="event-footer-v2">
@@ -91,12 +56,8 @@ const Events: React.FC = () => {
             ))}
           </div>
 
-          {eventData.length > visibleCount && (
-            <button 
-              className={`slider-nav next ${startIndex + visibleCount >= eventData.length ? 'disabled' : ''}`}
-              onClick={nextSlide}
-              disabled={startIndex + visibleCount >= eventData.length}
-            >
+          {EVENTS.length > visibleCount && (
+            <button className={`slider-nav next ${startIndex + visibleCount >= EVENTS.length ? 'disabled' : ''}`} onClick={nextSlide} disabled={startIndex + visibleCount >= EVENTS.length}>
               <FaArrowRight />
             </button>
           )}
@@ -107,4 +68,3 @@ const Events: React.FC = () => {
 };
 
 export default Events;
-

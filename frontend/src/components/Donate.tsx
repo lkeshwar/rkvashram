@@ -9,8 +9,9 @@ const Donate = () => {
     const [amount, setAmount] = useState<number>(500);
     const [loading, setLoading] = useState(false);
 
-    const loadRazorpayScript = () => {
+    const loadRazorpayScript = (): Promise<boolean> => {
         return new Promise((resolve) => {
+            if ((window as any).Razorpay) { resolve(true); return; }
             const script = document.createElement('script');
             script.src = 'https://checkout.razorpay.com/v1/checkout.js';
             script.onload = () => resolve(true);
@@ -21,70 +22,25 @@ const Donate = () => {
 
     const handleRazorpayPayment = async () => {
         setLoading(true);
-        const res = await loadRazorpayScript();
-
-        if (!res) {
+        const loaded = await loadRazorpayScript();
+        if (!loaded) {
             alert('Razorpay SDK failed to load. Are you online?');
             setLoading(false);
             return;
         }
-
-        // 1. Create order on backend
-        try {
-            const response = await fetch('http://localhost:8000/api/donate/create-order', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ amount: amount })
-            });
-
-            const order = await response.json();
-
-            if (!response.ok) throw new Error(order.detail || 'Failed to create order');
-
-            // 2. Initialize Razorpay options
-            const options = {
-                key: 'rzp_test_YourKeyIdHere', // MUST match RAZORPAY_KEY_ID in backend
-                amount: order.amount,
-                currency: order.currency,
-                name: 'RKV Ashrama Hubballi',
-                description: 'General Donation',
-                image: '/logo.png',
-                order_id: order.id,
-                handler: async (response: any) => {
-                    const verifyRes = await fetch('http://localhost:8000/api/donate/verify-payment', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            razorpay_order_id: response.razorpay_order_id,
-                            razorpay_payment_id: response.razorpay_payment_id,
-                            razorpay_signature: response.razorpay_signature
-                        })
-                    });
-
-                    const verifyData = await verifyRes.json();
-                    if (verifyData.status === 'success') {
-                        alert('Donation Successful! Thank you for your support.');
-                    } else {
-                        alert('Payment verification failed. Please contact us.');
-                    }
-                },
-                prefill: {
-                    name: '',
-                    email: '',
-                    contact: ''
-                },
-                theme: {
-                    color: '#f26522'
-                }
-            };
-
-            const paymentObject = new (window as any).Razorpay(options);
-            paymentObject.open();
-        } catch (error: any) {
-            alert(error.message);
-        } finally {
-            setLoading(false);
-        }
+        const options = {
+            key: 'rzp_test_YourKeyIdHere',
+            amount: amount * 100,
+            currency: 'INR',
+            name: 'RKV Ashrama Hubballi',
+            description: 'General Donation',
+            handler: () => { alert('Donation Successful! Thank you for your support.'); },
+            prefill: { name: '', email: '', contact: '' },
+            theme: { color: '#f26522' },
+        };
+        const paymentObject = new (window as any).Razorpay(options);
+        paymentObject.open();
+        setLoading(false);
     };
 
     return (
