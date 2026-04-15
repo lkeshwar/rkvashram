@@ -1,9 +1,15 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { HEROES } from '../data/heroes';
+import { fetchHeroes } from '../services/api';
 import './Hero.css';
 
 const Hero = () => {
   const navigate = useNavigate();
+  const [heroes, setHeroes] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetchHeroes().then(setHeroes).catch(console.error);
+  }, []);
 
   return (
     <section className="hero-container">
@@ -14,7 +20,7 @@ const Hero = () => {
         </div>
       </div>
       <div className="hero-grid">
-        {HEROES.map((item) => (
+        {heroes.map((item) => (
           <div key={item.id} className="hero-card">
             <div className="card-image-wrapper">
               <img src={item.image} alt={item.title} className="hero-img" />

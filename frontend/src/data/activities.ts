@@ -45,7 +45,7 @@ export const VIVEKA_KIRANA = [
     quote: 'Education is the manifestation of the perfection which is already in man.',
     quoteAuthor: 'Swami Vivekananda',
     subtitle: 'Bridging Educational Gaps',
-    description: 'Under the Viveka Kirana banner, special efforts were made to support the educational development of rural children. Volunteers conducted regular classes focusing on basic literacy, numeracy, and general awareness.',
+    description: 'Under the Viveka Kirana banner, special efforts were made to support the educational development of rural children. Volunteers conducted regular classes focusing on basic literacy, numeracy, and general awareness. Study materials were distributed to encourage consistent learning habits. Interactive teaching methods helped students grasp concepts easily. Parents were also motivated to ensure regular attendance. These initiatives aimed to bridge educational gaps and build confidence among rural students.',
     images: [ruralDev1, ruralDev2],
   },
   {

@@ -1,16 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaArrowRight, FaArrowLeft } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import { INSPIRATIONS } from '../data/heroes';
+import { fetchInspirations } from '../services/api';
 import './Inspiration.css';
 
 const Inspiration: React.FC = () => {
     const navigate = useNavigate();
+    const [inspirations, setInspirations] = useState<any[]>([]);
     const [startIndex, setStartIndex] = useState(0);
     const visibleCount = 3;
 
+    useEffect(() => {
+        fetchInspirations().then(setInspirations).catch(console.error);
+    }, []);
+
     const prevSlide = () => { if (startIndex > 0) setStartIndex(startIndex - 1); };
-    const nextSlide = () => { if (startIndex + visibleCount < INSPIRATIONS.length) setStartIndex(startIndex + 1); };
+    const nextSlide = () => { if (startIndex + visibleCount < inspirations.length) setStartIndex(startIndex + 1); };
 
     return (
         <section id="inspiration" className="inspiration-section">
@@ -26,7 +31,7 @@ const Inspiration: React.FC = () => {
                 </button>
 
                 <div className="inspiration-grid">
-                    {INSPIRATIONS.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
+                    {inspirations.slice(startIndex, startIndex + visibleCount).map((person, idx) => (
                         <div key={idx} className="inspiration-card-modern">
                             <div
                                 className="card-image-wrapper"
@@ -52,9 +57,9 @@ const Inspiration: React.FC = () => {
                 </div>
 
                 <button
-                    className={`slider-arrow next ${startIndex + visibleCount >= INSPIRATIONS.length ? 'disabled' : ''}`}
+                    className={`slider-arrow next ${startIndex + visibleCount >= inspirations.length ? 'disabled' : ''}`}
                     onClick={nextSlide}
-                    disabled={startIndex + visibleCount >= INSPIRATIONS.length}
+                    disabled={startIndex + visibleCount >= inspirations.length}
                 >
                     <FaArrowRight />
                 </button>

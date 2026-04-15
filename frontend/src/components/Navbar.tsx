@@ -42,9 +42,9 @@ const Navbar = () => {
           </div>
 
           <div className="top-bar-item right">
-            <a href="mailto:info@rkvahubballi.org" className="top-link">📧 info@rkvahubballi.org</a>
+            <a href="mailto:hubli.ashrama@gmail.com" className="top-link">📧 hubli.ashrama@gmail.com</a>
             <span className="contact-divider">|</span>
-            <span>📞 +91 836 223 3700</span>
+            <span>📞 +91 6363396228</span>
           </div>
         </div>
       </div>

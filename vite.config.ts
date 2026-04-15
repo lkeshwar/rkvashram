@@ -7,8 +7,8 @@ export default defineConfig({
     host: true,
     allowedHosts: ['feracious-lila-marshiest.ngrok-free.dev'],
     proxy: {
-      '/static': 'http://localhost:8000',
-      '/api': 'http://localhost:8000',
+      '/static': 'http://localhost:3000',
+      '/api': 'http://localhost:3000',
     }
   }
 })

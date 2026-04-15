@@ -11,7 +11,7 @@ const Goshala: React.FC = () => {
     return (
         <div className="activity-container aura-bg">
             <div className="activity-hero">
-                <h1>Swami Vivekananda Goshala</h1>
+                <h1>Goshala</h1>
                 <div className="hero-divider"></div>
                 <p className="subtitle">Caring for the Divine Mother and Native Cow Breeds</p>
             </div>
@@ -84,9 +84,41 @@ const Goshala: React.FC = () => {
                         
                         <div className="camp-details-card">
                             <div className="camp-tag">Upcoming Program</div>
-                            <h3>Sanskara Development Camp</h3>
+                            <h3>Values Development Camp</h3>
                             <div className="camp-date">🗓️ 05-04-2026 to 16-04-2026</div>
-                            <p>A transformative Sanskara Development Camp for children aged 9 to 15 years. The camp focuses on character building, spiritual values, and cultural awareness in the serene environment of Tadasa Ashrama.</p>
+                            <p>A transformative Values Development Camp for children aged 9 to 15 years. The camp focuses on character building, spiritual values, and cultural awareness in the serene environment of Tadasa Ashrama.</p>
+                        </div>
+                    </div>
+
+                    {/* Address & Map */}
+                    <div className="tadasa-location-block">
+                        <div className="tadasa-address-card">
+                            <div className="tadasa-address-icon">📍</div>
+                            <div>
+                                <h3>Panchavati Kshetra, Tadas</h3>
+                                <p>Tadas Village, Shiggaon Taluk<br />
+                                Haveri District, Karnataka – 581205<br />
+                                <span className="tadasa-distance">28 km from Hubballi</span></p>
+                                <a
+                                    className="tadasa-directions-btn"
+                                    href="https://www.google.com/maps/search/Tadas+Village+Shiggaon+Taluk+Haveri+Karnataka"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Get Directions →
+                                </a>
+                            </div>
+                        </div>
+                        <div className="tadasa-map-box">
+                            <iframe
+                                title="Panchavati Kshetra Tadas Map"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15380.0!2d75.2467!3d15.1471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDA4JzQ5LjYiTiA3NcKwMTQnNDguMSJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                                width="100%"
+                                height="380"
+                                style={{ border: 0, borderRadius: '24px' }}
+                                allowFullScreen
+                                loading="lazy"
+                            ></iframe>
                         </div>
                     </div>
                 </div>

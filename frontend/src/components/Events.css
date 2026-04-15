@@ -46,7 +46,6 @@
     color: #666;
     max-width: 600px;
     margin: 10px auto 0;
-    line-height: 1.5;
 }
 
 /* Slider Layout - Made Small */
@@ -150,7 +149,6 @@
     font-size: 1.1rem;
     font-weight: 800;
     color: #f26522;
-    line-height: 1;
 }
 
 .glass-month {
@@ -236,7 +234,6 @@
 .event-snippet {
     font-size: 0.85rem;
     color: #555;
-    line-height: 1.4;
     margin-bottom: 15px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -276,7 +273,6 @@
 
 @media (max-width: 768px) {
     .events-heading-v2 {
-        font-size: 1.8rem;
     }
     
     .events-grid-v2 {
@@ -284,4 +280,4 @@
     }
 }
 
-
+

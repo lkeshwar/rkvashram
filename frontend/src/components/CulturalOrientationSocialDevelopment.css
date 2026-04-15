@@ -18,7 +18,6 @@
 }
 
 .rd-hero h1 {
-    font-size: 4rem;
     color: #1a1a1a;
     margin-bottom: 15px;
     font-weight: 900;
@@ -29,7 +28,6 @@
     color: #f26522;
     font-style: italic;
     margin: 30px auto 40px;
-    line-height: 1.8;
     max-width: 900px;
     border-left: 5px solid #f26522;
     padding-left: 30px;
@@ -141,14 +139,11 @@
 }
 
 .rd-text h3 {
-    font-size: 2rem;
     color: #111;
     font-weight: 800;
 }
 
 .rd-text p {
-    font-size: 1.25rem;
-    line-height: 2;
     color: #555;
     text-align: justify;
 }
@@ -194,5 +189,5 @@
         padding: 50px 30px;
     }
     
-    .rd-hero h1 { font-size: 3rem; }
+    .rd-hero h1 { }
 }

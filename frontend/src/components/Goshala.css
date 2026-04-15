@@ -82,15 +82,12 @@
 }
 
 .activity-card h3 {
-    font-size: 1.8rem;
     color: #1a1a1a;
     margin-bottom: 15px;
     font-weight: 800;
 }
 
 .activity-card p, .activity-intro p {
-    font-size: 1.3rem;
-    line-height: 1.8;
     color: #444;
 }
 
@@ -105,7 +102,6 @@
 
 .goshala-bottom-block h2 {
     color: #f26522;
-    font-size: 2.8rem;
     margin-bottom: 20px;
     font-weight: 850;
 }
@@ -118,11 +114,9 @@
 }
 
 .goshala-bottom-block p {
-    font-size: 1.4rem;
     color: #333;
     max-width: 850px;
     margin: 0 auto;
-    line-height: 1.8;
 }
 
 /* Tadasa Ashrama Section Styles */
@@ -138,7 +132,6 @@
 }
 
 .tadasa-header h2 {
-    font-size: 2.8rem;
     color: #1a1a1a;
     margin-bottom: 15px;
 }
@@ -199,7 +192,6 @@
 }
 
 .camp-details-card h3 {
-    font-size: 2.2rem;
     color: #1a1a1a;
     margin-bottom: 15px;
 }
@@ -215,8 +207,6 @@
 }
 
 .camp-details-card p {
-    font-size: 1.2rem;
-    line-height: 1.7;
     color: #555;
 }
 
@@ -235,5 +225,79 @@
     }
     .goshala-img-box {
         height: 320px;
+    }
+}
+
+/* Tadasa Location Block */
+.tadasa-location-block {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.tadasa-address-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 40px 35px;
+    border: 1px solid rgba(242, 101, 34, 0.12);
+    box-shadow: 0 15px 45px rgba(242, 101, 34, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tadasa-address-icon {
+    font-size: 2.2rem;
+}
+
+.tadasa-address-card h3 {
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.tadasa-address-card p {
+    color: #555;
+}
+
+.tadasa-distance {
+    display: inline-block;
+    margin-top: 10px;
+    background: #fff4e6;
+    color: #f26522;
+    padding: 4px 14px;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.tadasa-directions-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #f26522, #b54c1a);
+    color: white;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tadasa-directions-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(242, 101, 34, 0.4);
+}
+
+.tadasa-map-box {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 900px) {
+    .tadasa-location-block {
+        grid-template-columns: 1fr;
     }
 }

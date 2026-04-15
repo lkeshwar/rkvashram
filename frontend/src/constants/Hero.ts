@@ -21,7 +21,7 @@ export const heroData: HeroPerson[] = [
   {
     id: "swami-vivekananda",
     title: "Shri Swami Vivekananda",
-    subtitle: "The Warrior Prophet",
+    subtitle: "",
     description: "The chief disciple of Sri Ramakrishna who introduced Indian Vedantic philosophy to the Western world.",
     paragraphs: heroDetails["swami-vivekananda"]?.paragraphs || [],
     lifeDates: heroDetails["swami-vivekananda"]?.lifeDates,
@@ -31,7 +31,7 @@ export const heroData: HeroPerson[] = [
   {
     id: "sri-ramakrishna",
     title: "Shri Bhagawan Ramakrishna Paramahamsa",
-    subtitle: "The Prophet of Harmony",
+    subtitle: "",
     description: "A 19th-century saint who experienced the unity of all religions through direct spiritual realization.",
     paragraphs: heroDetails["sri-ramakrishna"]?.paragraphs || [],
     lifeDates: heroDetails["sri-ramakrishna"]?.lifeDates,
@@ -41,7 +41,7 @@ export const heroData: HeroPerson[] = [
   {
     id: "sarada-devi",
     title: "Shri Sharada Devi",
-    subtitle: "The Holy Mother",
+    subtitle: "",
     description: "The spiritual consort of Sri Ramakrishna and a symbol of unconditional motherly love and purity.",
     paragraphs: heroDetails["sarada-devi"]?.paragraphs || [],
     lifeDates: heroDetails["sarada-devi"]?.lifeDates,

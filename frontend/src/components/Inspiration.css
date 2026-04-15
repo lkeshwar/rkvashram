@@ -131,15 +131,13 @@
 }
 
 .card-info h3 {
-    font-size: 1.25rem;
     color: #1a1a1a;
     margin-bottom: 20px;
     font-weight: 800;
     position: relative;
-    line-height: 1.4;
     min-height: 4.5rem;
     display: flex;
-    flex-direction: column; /* Force spans to stack */
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -157,8 +155,6 @@
 }
 
 .card-info p {
-    font-size: 1rem;
-    line-height: 1.7;
     color: #555;
     margin-bottom: 25px;
 }

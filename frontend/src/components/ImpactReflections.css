@@ -55,7 +55,6 @@
     color: #666;
     max-width: 600px;
     margin: 15px auto 0;
-    line-height: 1.6;
 }
 
 /* Slider Layout - Made Small */
@@ -138,8 +137,6 @@
 .testimonial-text {
     font-size: 1.15rem;
     color: #444;
-    line-height: 1.7;
-    font-family: 'Playfair Display', serif;
     font-style: italic;
     margin-bottom: 25px;
     position: relative;
@@ -262,7 +259,6 @@
 /* Responsive */
 @media (max-width: 768px) {
     .impact-heading {
-        font-size: 2rem;
     }
     
     .card-inner {
@@ -283,4 +279,4 @@
         min-height: 350px;
     }
 }
-
+

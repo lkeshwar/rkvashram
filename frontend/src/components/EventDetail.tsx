@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FaClock, FaMapMarkerAlt, FaCalendarAlt, FaArrowLeft, FaCheckCircle } from 'react-icons/fa';
-import { EVENTS } from '../data/events';
+import { fetchEvent } from '../services/api';
 import './EventDetail.css';
 
 const EventDetail: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const navigate = useNavigate();
-    const event = EVENTS.find(e => e.id === id) ?? null;
+    const [event, setEvent] = useState<any>(null);
+    const [error, setError] = useState(false);
 
-    if (!event) return <div className="ed-loading">Event not found.</div>;
+    useEffect(() => {
+        if (!id) return;
+        fetchEvent(id).then(setEvent).catch(() => setError(true));
+    }, [id]);
+
+    if (error) return <div className="ed-loading">Event not found.</div>;
+    if (!event) return <div className="ed-loading">Loading...</div>;
 
     return (
         <div className="ed-container aura-bg">
@@ -35,12 +42,12 @@ const EventDetail: React.FC = () => {
             <div className="ed-body">
                 <div className="ed-details-section">
                     <h2>About This Event</h2>
-                    {event.details.map((para, i) => <p key={i}>{para}</p>)}
+                    {event.details?.map((para: string, i: number) => <p key={i}>{para}</p>)}
                 </div>
                 <div className="ed-highlights-section">
                     <h2>Highlights</h2>
                     <ul className="ed-highlights-list">
-                        {event.highlights.map((item, i) => (
+                        {event.highlights?.map((item: string, i: number) => (
                             <li key={i}><FaCheckCircle className="ed-check-icon" /><span>{item}</span></li>
                         ))}
                     </ul>

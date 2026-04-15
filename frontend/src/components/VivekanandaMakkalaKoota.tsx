@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaGamepad, FaTheaterMasks, FaPaintBrush, FaCampground, FaStar } from 'react-icons/fa';
-import { VIVEKANANDA_MAKKALA_KOOTA } from '../data/activities';
+import { fetchMakkalaKoota } from '../services/api';
 import './VivekaKirana.css';
 
 const sectionIcons: Record<string, React.ReactNode> = {
@@ -12,6 +12,12 @@ const sectionIcons: Record<string, React.ReactNode> = {
 };
 
 const VivekanandaMakkalaKoota: React.FC = () => {
+    const [data, setData] = useState<any[]>([]);
+
+    useEffect(() => {
+        fetchMakkalaKoota().then(setData).catch(console.error);
+    }, []);
+
     return (
         <div className="sd-container aura-bg">
             <div className="sd-hero">
@@ -20,7 +26,7 @@ const VivekanandaMakkalaKoota: React.FC = () => {
                 <p className="sd-intro">Nurturing children through joyful learning, creative expression, and value-based activities.</p>
             </div>
             <div className="sd-content">
-                {VIVEKANANDA_MAKKALA_KOOTA.map((section, index) => (
+                {data.map((section, index) => (
                     <section key={section.id} className={`sd-section-card${index > 0 ? ' mt-80' : ''}`}>
                         <div className="sd-section-header">
                             <div className="section-number">{section.number}</div>

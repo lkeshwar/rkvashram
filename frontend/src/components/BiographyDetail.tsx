@@ -1,12 +1,22 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { getHeroDetail } from '../data/heroes';
+import { fetchHeroDetail } from '../services/api';
 import './BiographyDetail.css';
 
 const BiographyDetail = () => {
   const { id } = useParams();
-  const person = id ? getHeroDetail(id) : null;
+  const [person, setPerson] = useState<any>(null);
+  const [error, setError] = useState(false);
 
-  if (!person) return <div className="detail-container">Person not found</div>;
+  useEffect(() => {
+    if (!id) return;
+    fetchHeroDetail(id)
+      .then(setPerson)
+      .catch(() => setError(true));
+  }, [id]);
+
+  if (error) return <div className="detail-container">Person not found</div>;
+  if (!person) return <div className="detail-container">Loading...</div>;
 
   const hasHighlights = person.lifeDates || person.birthPlace;
 
@@ -39,8 +49,7 @@ const BiographyDetail = () => {
             <div className="divider"></div>
             <p className="description-lead">{person.description}</p>
             <div className="biography-content">
-          // Change line 42 to this:
-              {person.paragraphs.map((para: string, index: number) => (
+              {person.paragraphs?.map((para: string, index: number) => (
                 <p key={index}>{para}</p>
               ))}
             </div>

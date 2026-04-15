@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaOm, FaUsers, FaPrayingHands } from 'react-icons/fa';
-import { CULTURAL_ORIENTATION } from '../data/activities';
+import { fetchCulturalOrientation } from '../services/api';
 import './VivekaKirana.css';
 
 const sectionIcons: Record<string, React.ReactNode> = {
@@ -10,6 +10,12 @@ const sectionIcons: Record<string, React.ReactNode> = {
 };
 
 const CulturalOrientationSocialDevelopment: React.FC = () => {
+    const [data, setData] = useState<any[]>([]);
+
+    useEffect(() => {
+        fetchCulturalOrientation().then(setData).catch(console.error);
+    }, []);
+
     return (
         <div className="sd-container aura-bg">
             <div className="sd-hero">
@@ -17,11 +23,16 @@ const CulturalOrientationSocialDevelopment: React.FC = () => {
                 <div className="hero-divider"></div>
             </div>
             <div className="sd-content">
-                <section className="sd-section-card">
-                    {CULTURAL_ORIENTATION.map((section) => (
-                        <div key={section.id} className="sd-standard-item">
+                {data.map((section, index) => (
+                    <section key={section.id} className={`sd-section-card${index > 0 ? ' mt-80' : ''}`}>
+                        <div className="sd-section-header">
+                            <div>
+                                <h2>{section.title}</h2>
+                            </div>
+                        </div>
+                        <div className="sd-standard-item">
                             <div className="sd-images-row">
-                                {section.images.map((img, i) => (
+                                {section.images.map((img: string, i: number) => (
                                     <div key={i} className="sd-image-card">
                                         <img src={img} alt={`${section.title} ${i + 1}`} />
                                     </div>
@@ -30,13 +41,13 @@ const CulturalOrientationSocialDevelopment: React.FC = () => {
                             <div className="sd-text-block">
                                 <div className="sd-title-row">
                                     {sectionIcons[section.id]}
-                                    <h3>{section.title}</h3>
+                                    <h3>{section.subtitle}</h3>
                                 </div>
                                 <p>{section.description}</p>
                             </div>
                         </div>
-                    ))}
-                </section>
+                    </section>
+                ))}
             </div>
         </div>
     );

@@ -10,7 +10,6 @@
 }
 
 .activity-hero h1 {
-    font-size: 3.5rem;
     color: #1a1a1a;
     margin-bottom: 20px;
 }
@@ -38,8 +37,6 @@
 }
 
 .activity-intro p {
-    font-size: 1.25rem;
-    line-height: 1.8;
     color: #444;
 }
 
@@ -66,14 +63,11 @@
 
 .activity-card h3 {
     color: #f26522;
-    font-size: 1.8rem;
     margin-bottom: 15px;
 }
 
 .activity-card p {
     color: #555;
-    line-height: 1.7;
-    font-size: 1.1rem;
 }
 
 .time-tag {
@@ -93,6 +87,6 @@
 }
 
 @media (max-width: 768px) {
-    .activity-hero h1 { font-size: 2.5rem; }
+    .activity-hero h1 { }
     .activity-intro { padding: 30px 20px; }
 }

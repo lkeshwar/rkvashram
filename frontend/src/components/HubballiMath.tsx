@@ -8,9 +8,8 @@ const HubballiMath: React.FC = () => {
     return (
         <div className="math-container aura-bg">
             <div className="math-hero">
-                <h1>Hubballi Math</h1>
+                <h1>Ramakrishna Vivekananda Ashrama Hubballi</h1>
                 <div className="hero-divider"></div>
-                <p className="subtitle">Ramakrishna Vivekananda Ashrama, Hubballi</p>
             </div>
 
             <div className="math-content">
